@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical distributor website</title>
+<meta name="claude:search" content="A full homepage prototype for a B2B distributor of research reagents and semiconductor-grade chemicals, aimed at buyers in Europe and Japan. Visitors browse a dropdown menu, product lines, storage and logistics steps, compliance cards and a contact form, and can switch between English and Japanese. Clean white and deep navy corporate look with a wafer and glass bottle illustration; a corporate website mock-up or landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+JP:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08131f);--alt:light-dark(#f3f6f8,#0d1c2b);--ink:light-dark(#0b1f33,#e8eef3);--mut:light-dark(#4d5e6e,#9fb0bf);
+--navy:#0b1f33;--teal:light-dark(#0b8f8f,#2cc4c4);--blue:light-dark(#2459e6,#6f97ff);--line:light-dark(#dbe3e9,#1f3347);--card:light-dark(#ffffff,#102235)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","IBM Plex Sans JP",system-ui,sans-serif;overflow-x:clip}
+:lang(ja) body,html[lang=ja] body{line-height:1.85;letter-spacing:.03em;word-break:auto-phrase;line-break:strict}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:500}
+h1{font-size:clamp(34px,5vw,54px);font-weight:300;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:300}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mut);max-width:62ch;margin-top:14px;font-size:17px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:4px;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.pri{background:var(--teal);color:#fff}.pri:hover{filter:brightness(1.08)}
+.sec{border-color:currentColor;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:68px;padding-inline:max(5vw,16px);max-width:1340px;margin-inline:auto}
+.logo{display:flex;align-items:flex-end;gap:6px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;color:var(--mut)}
+.mark{height:28px;width:auto;fill:light-dark(#1f2389,#e8eef3)}
+.kname{line-height:1;padding-bottom:1px}
+footer .mark{fill:#fff;height:34px}
+@media(max-width:420px){.kname{display:none}}
+nav{flex:1}
+nav>ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;justify-content:center}
+nav li{position:relative}
+nav>ul>li>a{display:block;padding:22px 12px;font-size:15px;text-decoration:none;white-space:nowrap}
+nav>ul>li>a:hover{color:var(--teal)}
+.dd{position:absolute;left:0;top:100%;min-width:250px;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px rgb(0 0 0/.12);padding:10px;list-style:none;margin:0;display:none}
+nav li:hover .dd,nav li:focus-within .dd{display:block}
+.dd a{display:block;padding:9px 12px;border-radius:4px;text-decoration:none;font-size:15px}
+.dd a:hover{background:var(--alt);color:var(--teal)}
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lang button{font:inherit;font-size:14px;border:0;background:none;color:var(--mut);padding:0 12px;min-height:38px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hd .btn{min-height:40px;padding:0 16px;font-size:15px}
+.menu{display:none;font:inherit;background:none;border:1px solid var(--line);color:inherit;border-radius:4px;min-height:40px;padding:0 12px}
+@media(max-width:1080px){nav{display:none}nav.open{display:block;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);max-height:80vh;overflow:auto}nav.open>ul{flex-direction:column;padding:8px 16px}nav.open .dd{display:block;position:static;box-shadow:none;border:0;padding:0 0 8px 12px}.menu{display:block;margin-left:auto}.hd .btn.pri{display:none}}
+
+/* hero */
+.hero{background:var(--navy);color:#eaf1f6;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero .lead{color:#b5c6d4}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .btn.sec{color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}}
+
+/* trust */
+.trust{background:var(--alt);padding-block:36px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:300;color:var(--ink)}
+.stats span{color:var(--mut);font-size:14px}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.certs i{font-style:normal;font-size:14px;color:var(--mut);margin-right:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--card)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* product lines */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.pl{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.pl .top{padding:28px;color:#fff}
+.pl.r .top{background:linear-gradient(135deg,#0b7f7f,#11a5a0)}
+.pl.s .top{background:linear-gradient(135deg,#1c45c4,#2f6bff)}
+.pl .top p{opacity:.85;margin-top:8px}
+.pl ul{list-style:none;margin:0;padding:8px 28px}
+.pl li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pl li:last-child{border:0}
+.pl li span:last-child{color:var(--mut);text-align:right}
+.pl .ft{padding:18px 28px 26px;margin-top:auto}
+.pl .ft a{color:var(--teal);font-weight:500;text-decoration:none}
+.pl.s .ft a{color:var(--blue)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:36px}
+.brands div{background:var(--card);min-height:92px;display:grid;place-items:center;text-align:center;padding:12px;color:var(--mut);font-weight:600;letter-spacing:.02em}
+.brands small{display:block;font-weight:400;font-size:13px;color:var(--teal);letter-spacing:0}
+@media(max-width:820px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* logistics */
+.log{background:var(--navy);color:#eaf1f6}
+.log .lead{color:#b5c6d4}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:44px;counter-reset:s}
+.st{position:relative;padding:0 14px 0 0}
+.st:before{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:#24405b}
+.st:last-child:before{display:none}
+.st .dot{width:44px;height:44px;border-radius:50%;background:#123150;border:2px solid #2cc4c4;display:grid;place-items:center;position:relative}
+.st .dot svg{width:22px;height:22px}
+.st h3{font-size:16px;margin-top:16px}
+.st p{font-size:14px;color:#9fb3c4;margin-top:6px;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;border-top:1px solid #24405b;padding-top:32px}
+.kpis b{font-size:clamp(28px,3vw,38px);font-weight:300;color:#2cc4c4;display:block}
+.kpis span{color:#9fb3c4;font-size:15px}
+@media(max-width:1000px){.steps{grid-template-columns:1fr;gap:22px}.st{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:0}.st:before{top:44px;bottom:-22px;left:21px;width:2px;height:auto;right:auto}.st h3{margin-top:0;grid-column:2}.st p{grid-column:2}.st .dot{grid-row:span 2}}
+@media(max-width:700px){.kpis{grid-template-columns:1fr}}
+
+/* compliance */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.cc{border:1px solid var(--line);border-radius:8px;padding:28px;background:var(--card);display:flex;flex-direction:column}
+.cc .flag{font-size:14px;color:var(--mut)}
+.cc h3{margin-top:6px;font-size:22px;font-weight:500}
+.cc ul{list-style:none;padding:0;margin:20px 0 24px}
+.cc li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
+.cc li:before{content:"";position:absolute;left:4px;top:16px;width:12px;height:7px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+.cc li small{display:block;color:var(--mut);font-size:13px}
+.cc .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:900px){.three{grid-template-columns:1fr}}
+
+/* esg + industries */
+.esg{background:var(--alt)}
+.esgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.bars{display:grid;gap:22px}
+.bar label{display:flex;justify-content:space-between;font-size:15px}
+.bar label span{color:var(--mut)}
+.bar div{height:10px;background:var(--line);border-radius:5px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:5px}
+@media(max-width:820px){.esgg{grid-template-columns:1fr}}
+.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.ind{border-top:2px solid var(--ink);padding-top:18px}
+.ind svg{width:40px;height:40px;color:var(--teal)}
+.ind h3{margin-top:12px}
+.ind p{color:var(--mut);font-size:15px;margin-top:6px}
+@media(max-width:820px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* insights */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.nw{border:1px solid var(--line);border-radius:8px;padding:24px;background:var(--card);text-decoration:none;display:block}
+.nw:hover{border-color:var(--teal)}
+.nw .mono{color:var(--teal)}
+.nw h3{margin-top:10px;font-size:18px;line-height:1.35;font-weight:500}
+.nw p{color:var(--mut);font-size:15px;margin-top:10px}
+@media(max-width:900px){.news{grid-template-columns:1fr}}
+
+/* contact */
+.ct{background:var(--navy);color:#eaf1f6}
+.ctg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
+.ct .lead{color:#b5c6d4}
+.people{display:grid;gap:16px;margin-top:32px}
+.pp{display:flex;gap:14px;align-items:center}
+.av{width:52px;height:52px;border-radius:50%;background:#1d3a57;display:grid;place-items:center;font-weight:600;color:#2cc4c4;flex:none}
+.pp small{display:block;color:#9fb3c4}
+.promise{margin-top:28px;padding:16px 18px;border:1px solid #24405b;border-radius:6px;color:#cfdbe5;font-size:15px}
+form{background:var(--card);color:var(--ink);border-radius:10px;padding:clamp(20px,3vw,36px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.tabs button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fg .w{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.f em{color:var(--teal);font-style:normal}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin-top:16px}
+.chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+form .btn{margin-top:22px;width:100%;justify-content:center}
+.ok{text-align:center;padding:40px 10px}
+.ok ol{text-align:left;display:inline-grid;gap:10px;margin:22px 0 0;padding-left:20px}
+@media(max-width:900px){.ctg{grid-template-columns:1fr}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}}
+
+footer{background:#06111c;color:#9fb3c4;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:32px}
+footer h4{color:#eaf1f6;margin:0 0 12px;font-weight:500;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
+.legal{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;border-top:1px solid #1a2c3e;margin-top:40px;padding-top:22px}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+.spin{animation:sp 60s linear infinite;transform-origin:250px 250px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="jnc">
+ <path d="M100 0H158V138C158 166 136 178 92 178C42 178 8 160 0 118L60 110C63 128 70 136 82 136C95 136 100 128 100 116Z"/>
+ <path d="M166 0H214L240 34V0H294V178H252L206 116V178H166Z"/>
+ <path d="M433 50C420 16 394 0 362 0C320 0 298 38 298 89C298 140 320 178 362 178C398 178 424 160 436 122L390 110C384 128 375 136 364 136C350 136 342 118 342 89C342 60 350 42 364 42C375 42 382 50 387 62Z"/>
+</g></defs></svg>
+
+<header>
+ <div class="hd">
+  <a class="logo" href="#top" aria-label="JNC home">
+   <svg class="mark" viewBox="0 0 436 178" aria-hidden="true"><use href="#jnc"/></svg>
+   <span class="kname" data-ja="ジェイアンドシー">제이앤씨</span>
+  </a>
+  <nav id="nav" aria-label="Main">
+   <ul id="gnb"></ul>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+   <button id="l-en" aria-pressed="true">EN</button><button id="l-ja" aria-pressed="false">日本語</button>
+  </div>
+  <a class="btn pri" href="#contact" data-ja="お問い合わせ">Contact us</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ </div>
+</header>
+
+<main id="top">
+<!-- 1 HERO -->
+<section class="band hero">
+ <div class="in">
+  <div>
+   <p class="mono" style="color:#2cc4c4" data-ja="韓国を代表する総合化学品流通専門企業">Korea's comprehensive chemical distribution specialist</p>
+   <h1 style="margin-top:16px" data-ja="高純度化学品を、精密に、安全にお届けします。">High-purity chemicals, delivered with precision.</h1>
+   <p class="lead" data-ja="JNC（ジェイアンドシー）は、研究用試薬と半導体用特殊化学品を韓国・日本・米国の研究機関、大学、半導体メーカーへ供給しています。品質、規制対応、国際物流までワンストップで対応します。">JNC supplies research reagents and semiconductor-grade chemicals to laboratories, universities and fabs in Korea, Japan and the United States, handling quality, compliance and international logistics end to end.</p>
+   <div class="acts">
+    <a class="btn pri" href="#contact" data-ja="専門スタッフに相談する">Talk to a specialist</a>
+    <a class="btn sec" href="#products" data-ja="製品ラインナップ">Explore products</a>
+   </div>
+  </div>
+  <svg viewBox="0 0 500 440" role="img" aria-label="Silicon wafer, high-purity chemical bottle and molecular structure">
+   <defs>
+    <radialGradient id="wf" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#5d7fa3"/><stop offset=".55" stop-color="#22405f"/><stop offset="1" stop-color="#132a42"/></radialGradient>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#bfe9ee" stop-opacity=".55"/><stop offset=".5" stop-color="#eaf8fa" stop-opacity=".25"/><stop offset="1" stop-color="#8fd3da" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="lq" x1="0" y1="0" y2="1"><stop offset="0" stop-color="#2cc4c4" stop-opacity=".85"/><stop offset="1" stop-color="#0b6f7a"/></linearGradient>
+    <clipPath id="wc"><circle cx="250" cy="250" r="168"/></clipPath>
+    <pattern id="die" width="22" height="22" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="20" height="20" fill="none" stroke="#7fa6c8" stroke-opacity=".35"/><rect x="6" y="6" width="10" height="10" fill="#2f6bff" fill-opacity=".18"/></pattern>
+   </defs>
+   <!-- wafer -->
+   <ellipse cx="262" cy="430" rx="160" ry="10" fill="#000" opacity=".25"/>
+   <g class="spin">
+    <circle cx="250" cy="250" r="170" fill="url(#wf)"/>
+    <rect x="80" y="80" width="340" height="340" fill="url(#die)" clip-path="url(#wc)"/>
+    <circle cx="250" cy="250" r="168" fill="none" stroke="#9fc3e0" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M232 419h36" stroke="#08131f" stroke-width="5"/>
+   </g>
+   <path d="M120 150a170 170 0 0 1 120-68" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+   <!-- molecule -->
+   <g stroke="#2cc4c4" stroke-width="2.5" fill="none" opacity=".95">
+    <path d="M70 70l28 -16 28 16v32l-28 16-28-16z"/><path d="M126 70l30-14M98 118v28M70 70l-24-12"/>
+   </g>
+   <g fill="#eaf1f6"><circle cx="70" cy="70" r="6"/><circle cx="98" cy="54" r="6"/><circle cx="126" cy="70" r="6"/><circle cx="126" cy="102" r="6"/><circle cx="98" cy="118" r="6"/><circle cx="70" cy="102" r="6"/></g>
+   <g fill="#2f6bff"><circle cx="156" cy="56" r="8"/><circle cx="98" cy="146" r="8"/><circle cx="46" cy="58" r="8"/></g>
+   <!-- bottle -->
+   <ellipse cx="405" cy="424" rx="62" ry="9" fill="#000" opacity=".3"/>
+   <rect x="380" y="214" width="50" height="34" rx="4" fill="#e8eef3"/>
+   <rect x="380" y="214" width="14" height="34" fill="#fff" opacity=".6"/>
+   <path d="M372 248h66v22c22 10 30 26 30 46v96q0 12-12 12h-102q-12 0-12-12v-96c0-20 8-36 30-46z" fill="url(#gl)" stroke="#bfe9ee" stroke-opacity=".7" stroke-width="2"/>
+   <path d="M346 340h118v72q0 10-10 10h-98q-10 0-10-10z" fill="url(#lq)" opacity=".9"/>
+   <rect x="356" y="300" width="98" height="64" rx="3" fill="#fff"/>
+   <rect x="356" y="300" width="98" height="12" fill="#2f6bff"/>
+   <text x="364" y="331" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#0b1f33">EL Grade</text>
+   <text x="364" y="347" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4d5e6e">99.999% · ppt</text>
+   <path d="M352 270c-6 10-8 24-8 40" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg>
+ </div>
+</section>
+
+<!-- 2 TRUST BAR -->
+<section class="trust" style="padding-inline:max(5vw,16px)">
+ <div class="in">
+  <div class="stats" id="stats"></div>
+  <p class="note" data-ja="※ 上記以外の数値（倉庫・ESG）、ブランド、ニュースは表示用のサンプルです。認証は取得後に掲載予定です。">Figures other than those above (warehouse, ESG), brands and news are sample content. Certifications will be listed once obtained.</p>
+ </div>
+</section>
+
+<!-- 3 PRODUCTS -->
+<section class="band" id="products">
+ <div class="in">
+  <h2 data-ja="2つの事業領域、ひとつの品質基準">Two product lines, one quality standard</h2>
+  <p class="lead" data-ja="研究開発から量産工程まで。グレード、純度、包装仕様をご要望に合わせてご提案します。">From the research bench to volume production, we match grade, purity and packaging to your process.</p>
+  <div class="two" id="lines"></div>
+ </div>
+</section>
+
+<!-- 4 BRANDS -->
+<section class="band" style="padding-top:0">
+ <div class="in">
+  <h2 data-ja="取扱ブランド">Brands we distribute</h2>
+  <p class="lead" data-ja="世界の主要メーカーと正規代理店契約を結んでいます。">Authorised partnerships with leading manufacturers worldwide.</p>
+  <div class="brands" id="brands"></div>
+ </div>
+</section>
+
+<!-- 5 LOGISTICS -->
+<section class="band log" id="supply">
+ <div class="in">
+  <h2 data-ja="入荷から納品まで、途切れない安全管理">Safe from receipt to your loading dock</h2>
+  <p class="lead" data-ja="温度管理、危険物の分別保管、国際規格に準拠した輸送。すべてのロットを追跡できます。">Temperature control, segregated hazardous storage and certified dangerous-goods transport, with every lot traceable.</p>
+  <div class="steps" id="steps"></div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</section>
+
+<!-- 6 COMPLIANCE -->
+<section class="band" id="quality">
+ <div class="in">
+  <h2 data-ja="規制対応を、標準装備に">Compliance built in, not bolted on</h2>
+  <p class="lead" data-ja="EU・日本の化学品規制に対応したSDS、CoA、ラベリングを提供します。">SDS, CoA and labelling aligned with EU and Japanese chemical regulations, available on request.</p>
+  <div class="three" id="comp"></div>
+ </div>
+</section>
+
+<!-- 7 ESG + INDUSTRIES -->
+<section class="band esg" id="esg">
+ <div class="in">
+  <div class="esgg">
+   <div>
+   <h2 data-ja="持続可能なサプライチェーンへ">Towards a lower-impact supply chain</h2>
+    <p class="lead" data-ja="容器の回収・再利用、輸送ルートの最適化、PFAS規制への先行対応を進めています。">Container take-back, optimised routing and early action on PFAS restrictions, reported every year.</p>
+    <a class="btn sec" href="#contact" style="margin-top:26px" data-ja="ESGレポートを請求">Request ESG report</a>
+   </div>
+   <div class="bars" id="bars"></div>
+  </div>
+  <div class="inds" id="inds"></div>
+ </div>
+</section>
+
+<!-- 8 INSIGHTS -->
+<section class="band" id="insights">
+ <div class="in">
+  <h2 data-ja="インサイト・規制動向">Insights and regulatory updates</h2>
+  <div class="news" id="news"></div>
+ </div>
+</section>
+
+<!-- 9 CONTACT -->
+<section class="band ct" id="contact">
+ <div class="in ctg">
+  <div>
+   <h2 data-ja="ご要望をお聞かせください">Tell us what you need</h2>
+   <p class="lead" data-ja="製品、SDS/CoA、パートナーシップについて、専門スタッフが直接ご回答します。">A chemical specialist, not a call centre, will answer your product, document or partnership question.</p>
+   <div class="people">
+    <div class="pp"><div class="av">KR·JP</div><div><b data-ja="韓国・日本窓口">Korea & Japan desk</b><small data-ja="9:00–18:00（KST／JST）">9:00–18:00 (KST / JST)</small></div></div>
+    <div class="pp"><div class="av">EU</div><div><b data-ja="欧州窓口">Europe desk</b><small data-ja="15:00–18:00 KST（CET 7:00–10:00）">15:00–18:00 KST (7:00–10:00 CET)</small></div></div>
+    <div class="pp"><div class="av">@</div><div><b data-ja="メール">Email</b><small data-ja="24時間受付 · jn.cha@ijnc.co.kr">Open 24/7 · jn.cha@ijnc.co.kr</small></div></div>
+   </div>
+   <p class="promise">Tel +82-31-791-4167 · <a href="mailto:jn.cha@ijnc.co.kr">jn.cha@ijnc.co.kr</a></p>
+  </div>
+  <form id="form" novalidate>
+   <div id="fbody">
+    <b data-ja="お問い合わせ種別">What can we help you with?</b>
+    <div class="tabs" id="tabs" role="group" aria-label="Inquiry type"></div>
+    <div class="fg">
+     <label class="f"><span><span data-ja="氏名">Full name</span> <em>*</em></span><input id="f-name" required autocomplete="name"></label>
+     <label class="f"><span><span data-ja="会社・機関名">Company / institution</span> <em>*</em></span><input id="f-co" required autocomplete="organization"></label>
+     <label class="f"><span><span data-ja="メールアドレス">Business email</span> <em>*</em></span><input id="f-mail" type="email" required autocomplete="email"></label>
+     <label class="f"><span><span data-ja="国">Country</span> <em>*</em></span>
+      <select id="f-cty" required><option value="" data-ja="選択してください">Select</option><option>Korea</option><option>Japan</option><option>United States</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Belgium</option><option>Italy</option><option>Other EU</option><option>Other</option></select></label>
+     <label class="f w" id="cas-row"><span data-ja="CAS番号・製品名（任意）">CAS no. or product name (optional)</span><input id="f-cas" placeholder="e.g. 7664-39-3, HF 49% EL grade"></label>
+     <label class="f w"><span><span data-ja="お問い合わせ内容">Message</span> <em>*</em></span><textarea id="f-msg" required placeholder="Grade, quantity, required delivery date…"></textarea></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="f-gdpr" required><span data-ja="プライバシーポリシーに同意します（GDPR／個人情報保護法）。">I agree to the privacy policy (GDPR / APPI). We use your data only to answer this inquiry.</span></label>
+    <label class="chk"><input type="checkbox" id="f-mkt"><span data-ja="規制動向ニュースレターを受け取る（任意）">Send me regulatory update newsletters (optional)</span></label>
+    <p id="err" style="color:#d6336c;font-size:14px;margin-top:12px" role="alert"></p>
+    <button class="btn pri" type="submit" data-ja="送信する">Send inquiry</button>
+   </div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:56px 28px">
+ <div class="in">
+  <div class="fgrid" id="fgrid">
+   <div>
+    <a class="logo" href="#top" style="color:#c9d6e0" aria-label="JNC home"><svg class="mark" viewBox="0 0 436 178" aria-hidden="true"><use href="#jnc"/></svg><span class="kname" data-ja="ジェイアンドシー">제이앤씨</span></a>
+    <p style="margin-top:14px;max-width:34ch" data-ja="韓国を代表する総合化学品流通専門企業">Korea's comprehensive chemical distribution specialist.</p>
+    <p style="margin-top:14px;line-height:1.7">426, Doosan The Front Misa, 11, Misagangbyeonjungang-ro,<br>Hanam-si, Gyeonggi-do 12939, Republic of Korea<br>Tel +82-31-791-4167<br>jn.cha@ijnc.co.kr</p>
+   </div>
+  </div>
+  <div class="legal"><span>© 2026 JNC Co. All rights reserved.</span><span><a href="#top">Privacy policy</a> · <a href="#top">Cookie settings</a> · <a href="#top">Imprint</a></span></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ic={
+ box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10" />',
+ temp:'<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z M12 9v8"/>',
+ warn:'<path d="M12 3l10 18H2z M12 10v5 M12 18v.5"/>',
+ doc:'<path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5"/>',
+ pack:'<path d="M4 8h16v12H4z M8 8V4h8v4 M9 13h6"/>',
+ ship:'<path d="M3 15h18l-3 5H6z M6 15V9h12v6 M12 4v5"/>',
+ check:'<path d="M4 12l5 5L20 6"/>',
+ lab:'<path d="M9 3h6 M10 3v6L4 20h16l-6-11V3 M7 15h10"/>',
+ chip:'<path d="M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4"/>',
+ screen:'<path d="M3 5h18v11H3z M8 20h8 M12 16v4"/>',
+ dna:'<path d="M7 3c0 6 10 6 10 12s-10 6-10 6 M17 3c0 6-10 6-10 12 M8 7h8 M8 17h8"/>'
+};
+const svg=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+// [en, ja]
+const gnb=[
+ [['About','会社情報'],'#top',[['Company overview','会社概要'],['CEO message','代表メッセージ'],['History','沿革'],['Global network','グローバル拠点'],['Company profile (会社概要)','会社概要（詳細）']]],
+ [['Products','製品'],'#products',[['Research reagents','研究用試薬'],['Semiconductor materials','半導体用材料'],['Brands we distribute','取扱ブランド'],['Product catalogue (PDF)','製品カタログ（PDF）']]],
+ [['Quality & compliance','品質・規制対応'],'#quality',[['Quality management','品質マネジメント'],['Certifications','認証一覧'],['Regulatory compliance','法規制対応'],['SDS & CoA request','SDS・CoA請求'],['Lot traceability','ロットトレーサビリティ']]],
+ [['Supply chain','サプライチェーン'],'#supply',[['Storage facilities','保管設備'],['Dangerous-goods logistics','危険物物流'],['Global delivery','グローバル配送'],['Export control','輸出管理']]],
+ [['Partnership','パートナーシップ'],'#contact',[['For manufacturers','メーカー様へ'],['For buyers','バイヤー様へ'],['Partnership process','提携までの流れ']]],
+ [['Insights','インサイト'],'#insights',[['News','ニュース'],['Regulatory updates','規制動向'],['Sustainability / ESG','サステナビリティ']]]
+];
+const T=(p)=>`data-ja="${p[1]}"`;
+$('#gnb').innerHTML=gnb.map(([n,h,s])=>`<li><a href="${h}" ${T(n)}>${n[0]}</a><ul class="dd">${s.map(x=>`<li><a href="${h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></li>`).join('');
+$('#fgrid').insertAdjacentHTML('beforeend',gnb.slice(0,4).map(([n,h,s])=>`<div><h4 ${T(n)}>${n[0]}</h4><ul>${s.map(x=>`<li><a href="${h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></div>`).join(''));
+
+$('#stats').innerHTML=[['2023',['Founded','設立']],['55',['Products in range','取扱品目数']],['3',['Countries supplied: Korea, Japan, USA','供給国数（韓国・日本・米国）']],['10 days',['International delivery lead time','国際物流リードタイム']]].map(([b,s])=>`<div><b>${b}</b><span ${T(s)}>${s[0]}</span></div>`).join('');
+
+const lines=[
+ ['r',['Research reagents','研究用試薬'],['For universities, institutes and R&D labs','大学・研究機関・R&D部門向け'],[[['Analytical reagents','分析用試薬'],'ACS · HPLC · LC-MS'],[['Organic & inorganic','有機・無機化学品'],'GR · EP'],[['Biochemicals','生化学試薬'],'Molecular biology'],[['Reference standards','標準物質'],'ISO 17034']]],
+ ['s',['Semiconductor materials','半導体用材料'],['For fabs, display and electronics makers','半導体・ディスプレイ・電子部品メーカー向け'],[[['Ultra-pure solvents','超高純度溶剤'],'EL · UP grade'],[['Acids & etchants','酸・エッチング液'],'ppt-level metals'],[['Precursors','プリカーサー'],'ALD · CVD'],[['Cleaning chemicals','洗浄薬液'],'Clean-room packed']]]
+];
+$('#lines').innerHTML=lines.map(([c,t,d,r])=>`<article class="pl ${c}"><div class="top"><h3 style="font-size:24px;font-weight:500" ${T(t)}>${t[0]}</h3><p ${T(d)}>${d[0]}</p></div><ul>${r.map(([n,g])=>`<li><span ${T(n)}>${n[0]}</span><span class="mono">${g}</span></li>`).join('')}</ul><div class="ft"><a href="#contact" data-ja="ラインナップを見る・問い合わせる →">View line-up and inquire →</a></div></article>`).join('');
+
+$('#brands').innerHTML=['Brand A','Brand B','Brand C','Brand D','Brand E','Brand F','Brand G','Brand H','Brand I','Brand J','Brand K','Brand L'].map((b,i)=>`<div><span>${b}${i%3==0?'<small data-ja="正規代理店">Authorised</small>':''}</span></div>`).join('');
+
+const steps=[['box',['Receipt & inspection','入荷・検品'],['Seal, label and CoA checked on arrival','封印・ラベル・CoAを確認']],['temp',['Controlled storage','温度管理保管'],['Ambient, 2–8 °C and −20 °C zones, 24/7 logged','常温・2–8℃・−20℃を24時間記録']],['warn',['Segregated hazmat','危険物分別保管'],['Flammables, corrosives and toxics kept apart','引火性・腐食性・毒劇物を区分']],['doc',['Lot & CoA match','ロット・CoA照合'],['Every shipment traceable to its batch','全出荷をロットまで追跡']],['pack',['UN-certified packing','UN規格梱包'],['Clean-room packing for EL grades','ELグレードはクリーン梱包']],['ship',['DG transport','危険物輸送'],['ADR · IMDG · IATA DGR','ADR・IMDG・IATA DGR準拠']],['check',['Customs & delivery','通関・納品'],['Door-to-dock with documents','書類一式とともに納品']]];
+$('#steps').innerHTML=steps.map(([k,h,p])=>`<div class="st"><div class="dot">${svg(k,'#2cc4c4')}</div><h3 ${T(h)}>${h[0]}</h3><p ${T(p)}>${p[0]}</p></div>`).join('');
+$('#kpis').innerHTML=[['3,500 m²',['Temperature-controlled storage','温度管理倉庫']],['24/7',['Temperature and humidity monitoring','温湿度モニタリング']],['0',['Reportable transport incidents in 2025','2025年の輸送事故件数']]].map(([b,s])=>`<div><b>${b}</b><span ${T(s)}>${s[0]}</span></div>`).join('');
+
+const comp=[
+ [['European Union','欧州連合'],['EU','EU'],[['REACH registration','REACH登録','Only Representative arrangement','唯一の代理人（OR）体制'],['CLP labelling','CLPラベリング','Labels and SDS in local languages','現地語ラベル・SDS'],['RoHS & PFAS','RoHS・PFAS対応','Tracking the proposed PFAS restriction','PFAS規制案への対応']]],
+ [['Japan','日本'],['JP','JP'],[['CSCL (化審法)','化審法','New-substance notification support','新規化学物質の届出支援'],['ISHA (安衛法)','安衛法','SDS and labelling in Japanese','日本語SDS・ラベル'],['Poisonous & Fire Service Acts','毒劇法・消防法','Compliant storage and handling','法令に沿った保管・取扱い']]],
+ [['Global','グローバル'],['Global','共通'],[['GHS-aligned SDS','GHS準拠SDS','16-section format, multilingual','16項目・多言語'],['Export control','輸出管理','Dual-use screening per shipment','出荷ごとの該非判定'],['Conflict minerals','紛争鉱物','CMRT available on request','CMRTを提供']]]
+];
+$('#comp').innerHTML=comp.map(([r,f,l])=>`<div class="cc"><span class="flag" ${T(f)}>${f[0]}</span><h3 ${T(r)}>${r[0]}</h3><ul>${l.map(x=>`<li><span data-ja="${x[1]}">${x[0]}</span><small data-ja="${x[3]}">${x[2]}</small></li>`).join('')}</ul><a class="btn sec" href="#contact" data-ja="SDS・CoAを請求">Request SDS / CoA</a></div>`).join('');
+
+$('#bars').innerHTML=[[['Returnable containers in use','リターナブル容器の使用率'],62],[['Shipments consolidated by route','輸送ルート集約率'],78],[['Renewable power at warehouse','倉庫の再エネ電力比率'],45],[['Suppliers with ESG assessment','ESG評価済みサプライヤー'],84]].map(([n,v])=>`<div class="bar"><label><b style="font-weight:500" ${T(n)}>${n[0]}</b><span>${v}%</span></label><div><i style="width:${v}%"></i></div></div>`).join('');
+
+$('#inds').innerHTML=[['lab',['Universities & institutes','大学・研究機関'],['Reagents and standards for research','研究用試薬・標準物質']],['chip',['Semiconductor fabs','半導体工場'],['EL-grade wet chemicals and precursors','ELグレード薬液・プリカーサー']],['screen',['Display & electronics','ディスプレイ・電子部品'],['Solvents and etchants at scale','溶剤・エッチング液の量産供給']],['dna',['Life sciences','ライフサイエンス'],['Biochemicals for R&D','研究開発用生化学品']]].map(([k,h,p])=>`<div class="ind">${svg(k)}<h3 ${T(h)}>${h[0]}</h3><p ${T(p)}>${p[0]}</p></div>`).join('');
+
+$('#news').innerHTML=[['Regulation · Dec 2026',['What the EU PFAS restriction means for semiconductor chemicals','EU PFAS規制が半導体用化学品に与える影響'],['A short guide to timelines and substitutes.','スケジュールと代替品のポイント']],['Logistics · Nov 2026',['New 2–8 °C storage zone opens','2–8℃保管エリアを新設'],['Doubling our cold-chain capacity for reagents.','試薬のコールドチェーン能力を倍増']],['Partnership · Oct 2026',['Authorised distribution agreement signed','新たな正規代理店契約を締結'],['Expanding our precursor line-up for Japan.','日本向けプリカーサーを拡充']]].map(([m,h,p])=>`<a class="nw" href="#insights"><span class="mono">${m}</span><h3 ${T(h)}>${h[0]}</h3><p ${T(p)}>${p[0]}</p></a>`).join('');
+
+// contact tabs
+const tabs=[['Product inquiry','製品のお問い合わせ'],['SDS / CoA request','SDS・CoA請求'],['Partnership','パートナーシップ'],['Other','その他']];
+let tab=0;
+$('#tabs').innerHTML=tabs.map((t,i)=>`<button type="button" id="tab-${i}" aria-pressed="${i==0}" ${T(t)}>${t[0]}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.id.split('-')[1];document.querySelectorAll('#tabs button').forEach((x,i)=>x.setAttribute('aria-pressed',i==tab));$('#cas-row').style.display=tab>1?'none':''});
+
+// language
+let lang='en';
+const setLang=l=>{lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-ja]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.textContent;el.textContent=l=='ja'?el.dataset.ja:el.dataset.en});
+ $('#l-en').setAttribute('aria-pressed',l=='en');$('#l-ja').setAttribute('aria-pressed',l=='ja');
+ $('#f-msg').placeholder=l=='ja'?'グレード、数量、希望納期など':'Grade, quantity, required delivery date…';
+ try{localStorage.setItem('mc-lang',l)}catch(e){}};
+$('#l-en').onclick=()=>setLang('en');$('#l-ja').onclick=()=>setLang('ja');
+try{if(localStorage.getItem('mc-lang')=='ja')setLang('ja')}catch(e){}
+
+$('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a')){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}});
+
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const req=['f-name','f-co','f-mail','f-cty','f-msg'].filter(id=>!$('#'+id).value.trim());
+ const mailBad=$('#f-mail').value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#f-mail').value);
+ if(req.length||mailBad||!$('#f-gdpr').checked){
+  $('#err').textContent=lang=='ja'?'必須項目を入力し、プライバシーポリシーに同意してください。':'Please fill in the required fields, use a valid email and accept the privacy policy.';
+  ($('#'+(req[0]||'f-mail'))).focus();return}
+ const ja=lang=='ja';
+ $('#fbody').innerHTML=`<div class="ok"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--teal)"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><h3 style="font-size:24px;font-weight:500;margin-top:14px">${ja?'お問い合わせを受け付けました（デモ）':'Inquiry received (demo)'}</h3><p style="color:var(--mut);margin-top:8px">${ja?'このプロトタイプでは実際には送信されません。':'Nothing is actually sent from this prototype.'}</p><ol><li>${ja?'担当者を国・種別ごとに割り当て':'A specialist is assigned by country and topic'}</li><li>${ja?'1営業日以内にご返信':'You hear back within one business day'}</li><li>${ja?'サンプル・SDS・お見積りをご案内':'Samples, documents or a quotation follow'}</li></ol></div>`;
+});
+}
+</script>
+</body>
+</html>
