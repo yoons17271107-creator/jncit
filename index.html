@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chemical distributor website</title>
-<meta name="claude:search" content="A full homepage prototype for a B2B distributor of research reagents and semiconductor-grade chemicals, aimed at buyers in Europe and Japan. Visitors browse a dropdown menu, product lines, storage and logistics steps, compliance cards and a contact form, and can switch between English and Japanese. Clean white and deep navy corporate look with a wafer and glass bottle illustration; a corporate website mock-up or landing page.">
+<meta name="claude:search" content="A full homepage prototype for a B2B distributor of research reagents and semiconductor-grade chemicals, aimed at buyers in Europe and Japan. Visitors browse a dropdown menu, product lines, storage and logistics steps, compliance cards and a contact form, and can switch between English, Korean and Japanese. Clean white and deep navy corporate look with a wafer and glass bottle illustration; a corporate website mock-up or landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+JP:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+JP:wght@300;400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#08131f);--alt:light-dark(#f3f6f8,#0d1c2b);--ink:light-dark(#0b1f33,#e8eef3);--mut:light-dark(#4d5e6e,#9fb0bf);
@@ -14,8 +14,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","IBM Plex Sans JP",system-ui,sans-serif;overflow-x:clip}
-:lang(ja) body,html[lang=ja] body{line-height:1.85;letter-spacing:.03em;word-break:auto-phrase;line-break:strict}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","IBM Plex Sans KR","IBM Plex Sans JP",system-ui,sans-serif;overflow-x:clip}
+html[lang=ja] body{font-family:"IBM Plex Sans","IBM Plex Sans JP",system-ui,sans-serif;line-height:1.85;letter-spacing:.03em;word-break:auto-phrase;line-break:strict}
+html[lang=ko] body{line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ko] h1,html[lang=ko] h2{letter-spacing:-.02em;line-height:1.2}
 a{color:inherit}
 img,svg{max-width:100%}
 h1,h2,h3{line-height:1.1;margin:0;font-weight:500}
@@ -208,10 +210,10 @@ footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
    <ul id="gnb"></ul>
   </nav>
   <div class="lang" role="group" aria-label="Language">
-   <button id="l-en" aria-pressed="true">EN</button><button id="l-ja" aria-pressed="false">日本語</button>
+   <button id="l-ko" aria-pressed="true">한국어</button><button id="l-en" aria-pressed="false">EN</button><button id="l-ja" aria-pressed="false">日本語</button>
   </div>
   <a class="btn pri" href="#contact" data-ja="お問い合わせ">Contact us</a>
-  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" data-ja="メニュー">Menu</button>
  </div>
 </header>
 
@@ -345,7 +347,7 @@ footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
     <div class="pp"><div class="av">EU</div><div><b data-ja="欧州窓口">Europe desk</b><small data-ja="15:00–18:00 KST（CET 7:00–10:00）">15:00–18:00 KST (7:00–10:00 CET)</small></div></div>
     <div class="pp"><div class="av">@</div><div><b data-ja="メール">Email</b><small data-ja="24時間受付 · jn.cha@ijnc.co.kr">Open 24/7 · jn.cha@ijnc.co.kr</small></div></div>
    </div>
-   <p class="promise">Tel +82-31-791-4167 · <a href="mailto:jn.cha@ijnc.co.kr">jn.cha@ijnc.co.kr</a></p>
+   <p class="promise"><span id="tel">Tel +82-31-791-4167</span> · <a href="mailto:jn.cha@ijnc.co.kr">jn.cha@ijnc.co.kr</a></p>
   </div>
   <form id="form" novalidate>
    <div id="fbody">
@@ -376,10 +378,10 @@ footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
    <div>
     <a class="logo" href="#top" style="color:#c9d6e0" aria-label="JNC home"><svg class="mark" viewBox="0 0 436 178" aria-hidden="true"><use href="#jnc"/></svg><span class="kname" data-ja="ジェイアンドシー">제이앤씨</span></a>
     <p style="margin-top:14px;max-width:34ch" data-ja="韓国を代表する総合化学品流通専門企業">Korea's comprehensive chemical distribution specialist.</p>
-    <p style="margin-top:14px;line-height:1.7">426, Doosan The Front Misa, 11, Misagangbyeonjungang-ro,<br>Hanam-si, Gyeonggi-do 12939, Republic of Korea<br>Tel +82-31-791-4167<br>jn.cha@ijnc.co.kr</p>
+    <p style="margin-top:14px;line-height:1.7" id="addr">426, Doosan The Front Misa, 11, Misagangbyeonjungang-ro,<br>Hanam-si, Gyeonggi-do 12939, Republic of Korea<br>Tel +82-31-791-4167<br>jn.cha@ijnc.co.kr</p>
    </div>
   </div>
-  <div class="legal"><span>© 2026 JNC Co. All rights reserved.</span><span><a href="#top">Privacy policy</a> · <a href="#top">Cookie settings</a> · <a href="#top">Imprint</a></span></div>
+  <div class="legal"><span>© 2026 JNC Co. All rights reserved.</span><span><a href="#top" data-ja="プライバシーポリシー">Privacy policy</a> · <a href="#top" data-ja="クッキー設定">Cookie settings</a> · <a href="#top" data-ja="法定表記">Imprint</a></span></div>
  </div>
 </footer>
 
@@ -413,7 +415,7 @@ const T=(p)=>`data-ja="${p[1]}"`;
 $('#gnb').innerHTML=gnb.map(([n,h,s])=>`<li><a href="${h}" ${T(n)}>${n[0]}</a><ul class="dd">${s.map(x=>`<li><a href="${h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></li>`).join('');
 $('#fgrid').insertAdjacentHTML('beforeend',gnb.slice(0,4).map(([n,h,s])=>`<div><h4 ${T(n)}>${n[0]}</h4><ul>${s.map(x=>`<li><a href="${h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></div>`).join(''));
 
-$('#stats').innerHTML=[['2023',['Founded','設立']],['55',['Products in range','取扱品目数']],['3',['Countries supplied: Korea, Japan, USA','供給国数（韓国・日本・米国）']],['10 days',['International delivery lead time','国際物流リードタイム']]].map(([b,s])=>`<div><b>${b}</b><span ${T(s)}>${s[0]}</span></div>`).join('');
+$('#stats').innerHTML=[['2023',['Founded','設立']],['55',['Products in range','取扱品目数']],['3',['Countries supplied: Korea, Japan, USA','供給国数（韓国・日本・米国）']],[['10 days','10日'],['International delivery lead time','国際物流リードタイム']]].map(([b,s])=>`<div>${Array.isArray(b)?`<b ${T(b)}>${b[0]}</b>`:`<b>${b}</b>`}<span ${T(s)}>${s[0]}</span></div>`).join('');
 
 const lines=[
  ['r',['Research reagents','研究用試薬'],['For universities, institutes and R&D labs','大学・研究機関・R&D部門向け'],[[['Analytical reagents','分析用試薬'],'ACS · HPLC · LC-MS'],[['Organic & inorganic','有機・無機化学品'],'GR · EP'],[['Biochemicals','生化学試薬'],'Molecular biology'],[['Reference standards','標準物質'],'ISO 17034']]],
@@ -446,15 +448,81 @@ let tab=0;
 $('#tabs').innerHTML=tabs.map((t,i)=>`<button type="button" id="tab-${i}" aria-pressed="${i==0}" ${T(t)}>${t[0]}</button>`).join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.id.split('-')[1];document.querySelectorAll('#tabs button').forEach((x,i)=>x.setAttribute('aria-pressed',i==tab));$('#cas-row').style.display=tab>1?'none':''});
 
-// language
+// language: English text is the key, Japanese lives in data-ja, Korean in KO
+const KO={
+'Contact us':'문의하기','Menu':'메뉴',
+'About':'회사소개','Company overview':'회사 개요','CEO message':'CEO 인사말','History':'연혁','Global network':'글로벌 네트워크','Company profile (会社概要)':'회사 상세 정보',
+'Products':'제품','Research reagents':'연구용 시약','Semiconductor materials':'반도체용 소재','Brands we distribute':'취급 브랜드','Product catalogue (PDF)':'제품 카탈로그 (PDF)',
+'Quality & compliance':'품질·규제 대응','Quality management':'품질경영','Certifications':'인증 현황','Regulatory compliance':'법규 준수','SDS & CoA request':'SDS·CoA 요청','Lot traceability':'로트 추적 관리',
+'Supply chain':'공급망·물류','Storage facilities':'보관 시설','Dangerous-goods logistics':'위험물 물류','Global delivery':'글로벌 배송','Export control':'수출 통제',
+'Partnership':'파트너십','For manufacturers':'제조사 파트너','For buyers':'구매 고객','Partnership process':'파트너십 절차',
+'Insights':'인사이트','News':'뉴스','Regulatory updates':'규제 동향','Sustainability / ESG':'지속가능경영 / ESG',
+"Korea's comprehensive chemical distribution specialist":'한국 대표 종합화학유통 전문기업',
+"Korea's comprehensive chemical distribution specialist.":'한국 대표 종합화학유통 전문기업',
+'High-purity chemicals, delivered with precision.':'고순도 화학제품을, 정밀하고 안전하게.',
+'JNC supplies research reagents and semiconductor-grade chemicals to laboratories, universities and fabs in Korea, Japan and the United States, handling quality, compliance and international logistics end to end.':'JNC(제이앤씨)는 연구용 시약과 반도체용 특수화학제품을 한국·일본·미국의 연구기관, 대학, 반도체 기업에 공급합니다. 품질 관리부터 규제 대응, 국제 물류까지 한 번에 책임집니다.',
+'Talk to a specialist':'전문가와 상담하기','Explore products':'제품 보기',
+'Founded':'설립','Products in range':'취급 품목 수','Countries supplied: Korea, Japan, USA':'공급 국가 (한국·일본·미국)','10 days':'10일','International delivery lead time':'국제물류 리드타임',
+'Figures other than those above (warehouse, ESG), brands and news are sample content. Certifications will be listed once obtained.':'※ 위 수치 외의 창고·ESG 수치, 브랜드, 뉴스는 샘플입니다. 인증은 취득 후 게시할 예정입니다.',
+'Two product lines, one quality standard':'두 개의 사업 영역, 하나의 품질 기준',
+'From the research bench to volume production, we match grade, purity and packaging to your process.':'연구실에서 양산 공정까지, 고객 공정에 맞는 등급·순도·포장 사양을 제안합니다.',
+'For universities, institutes and R&D labs':'대학·연구기관·기업 연구소용','Analytical reagents':'분석용 시약','Organic & inorganic':'유기·무기 화학제품','Biochemicals':'생화학 시약','Reference standards':'표준물질',
+'For fabs, display and electronics makers':'반도체·디스플레이·전자부품 제조사용','Ultra-pure solvents':'초고순도 용제','Acids & etchants':'산·식각액','Precursors':'전구체','Cleaning chemicals':'세정용 약액',
+'View line-up and inquire →':'제품 보기 및 문의 →',
+'Authorised partnerships with leading manufacturers worldwide.':'세계 주요 제조사와 공식 대리점 계약을 맺고 있습니다.','Authorised':'공식 대리점',
+'Safe from receipt to your loading dock':'입고부터 납품까지, 빈틈없는 안전 관리',
+'Temperature control, segregated hazardous storage and certified dangerous-goods transport, with every lot traceable.':'온도 관리, 위험물 분리 보관, 국제 기준에 맞춘 위험물 운송. 모든 로트를 추적할 수 있습니다.',
+'Receipt & inspection':'입고·검수','Seal, label and CoA checked on arrival':'입고 시 봉인·라벨·CoA 확인',
+'Controlled storage':'온도 관리 보관','Ambient, 2–8 °C and −20 °C zones, 24/7 logged':'상온·2–8 °C·−20 °C 구역, 24시간 기록',
+'Segregated hazmat':'위험물 분리 보관','Flammables, corrosives and toxics kept apart':'인화성·부식성·유독물 구분 보관',
+'Lot & CoA match':'로트·CoA 대조','Every shipment traceable to its batch':'모든 출하를 로트 단위로 추적',
+'UN-certified packing':'UN 규격 포장','Clean-room packing for EL grades':'EL 등급은 클린룸 포장',
+'DG transport':'위험물 운송','ADR · IMDG · IATA DGR':'ADR · IMDG · IATA DGR 준수',
+'Customs & delivery':'통관·납품','Door-to-dock with documents':'서류 일체와 함께 현장 납품',
+'Temperature-controlled storage':'온도 관리 창고','Temperature and humidity monitoring':'온습도 모니터링','Reportable transport incidents in 2025':'2025년 운송 사고 건수',
+'Compliance built in, not bolted on':'규제 대응을 기본으로',
+'SDS, CoA and labelling aligned with EU and Japanese chemical regulations, available on request.':'EU·일본 화학물질 규제에 맞춘 SDS, CoA, 라벨링을 요청 즉시 제공합니다.',
+'European Union':'유럽연합','Japan':'일본','JP':'일본','Global':'글로벌',
+'REACH registration':'REACH 등록','Only Representative arrangement':'유일대리인(OR) 체계','CLP labelling':'CLP 라벨링','Labels and SDS in local languages':'현지어 라벨·SDS','RoHS & PFAS':'RoHS·PFAS 대응','Tracking the proposed PFAS restriction':'PFAS 규제안 대응',
+'CSCL (化審法)':'화심법 (CSCL)','New-substance notification support':'신규화학물질 신고 지원','ISHA (安衛法)':'노동안전위생법 (ISHA)','SDS and labelling in Japanese':'일본어 SDS·라벨','Poisonous & Fire Service Acts':'독극물법·소방법','Compliant storage and handling':'법령에 맞춘 보관·취급',
+'GHS-aligned SDS':'GHS 기준 SDS','16-section format, multilingual':'16개 항목, 다국어','Dual-use screening per shipment':'출하별 전략물자 판정','Conflict minerals':'분쟁광물','CMRT available on request':'요청 시 CMRT 제공',
+'Request SDS / CoA':'SDS·CoA 요청',
+'Towards a lower-impact supply chain':'환경 부담을 줄이는 공급망',
+'Container take-back, optimised routing and early action on PFAS restrictions, reported every year.':'용기 회수·재사용, 운송 경로 최적화, PFAS 규제 선제 대응을 매년 보고합니다.',
+'Request ESG report':'ESG 보고서 요청',
+'Returnable containers in use':'회수 용기 사용률','Shipments consolidated by route':'경로별 통합 운송 비율','Renewable power at warehouse':'창고 재생에너지 비율','Suppliers with ESG assessment':'ESG 평가 완료 공급사',
+'Universities & institutes':'대학·연구기관','Reagents and standards for research':'연구용 시약·표준물질','Semiconductor fabs':'반도체 팹','EL-grade wet chemicals and precursors':'EL 등급 약액·전구체','Display & electronics':'디스플레이·전자부품','Solvents and etchants at scale':'용제·식각액 대량 공급','Life sciences':'생명과학','Biochemicals for R&D':'연구개발용 생화학 시약',
+'Insights and regulatory updates':'인사이트·규제 동향',
+'What the EU PFAS restriction means for semiconductor chemicals':'EU PFAS 규제가 반도체 화학제품에 미치는 영향','A short guide to timelines and substitutes.':'일정과 대체 물질 핵심 정리',
+'New 2–8 °C storage zone opens':'2–8 °C 보관 구역 신설','Doubling our cold-chain capacity for reagents.':'시약 콜드체인 용량을 2배로 확대했습니다.',
+'Authorised distribution agreement signed':'신규 공식 대리점 계약 체결','Expanding our precursor line-up for Japan.':'일본 시장용 전구체 라인업을 확대합니다.',
+'Tell us what you need':'필요하신 내용을 알려주세요',
+'A chemical specialist, not a call centre, will answer your product, document or partnership question.':'제품, SDS·CoA, 파트너십 문의에 화학 전문 담당자가 직접 답변드립니다.',
+'Korea & Japan desk':'한국·일본 창구','9:00–18:00 (KST / JST)':'오전 9시 – 오후 6시','Europe desk':'유럽 창구','15:00–18:00 KST (7:00–10:00 CET)':'오후 3시 – 오후 6시 (한국 시간)','Email':'이메일','Open 24/7 · jn.cha@ijnc.co.kr':'24시간 접수 · jn.cha@ijnc.co.kr',
+'What can we help you with?':'문의 유형','Product inquiry':'제품 문의','SDS / CoA request':'SDS·CoA 요청','Other':'기타',
+'Full name':'이름','Company / institution':'회사·기관명','Business email':'업무용 이메일','Country':'국가','Select':'선택하세요','CAS no. or product name (optional)':'CAS 번호 또는 제품명 (선택)','Message':'문의 내용',
+'I agree to the privacy policy (GDPR / APPI). We use your data only to answer this inquiry.':'개인정보 처리방침에 동의합니다. 입력하신 정보는 문의 답변에만 사용됩니다.',
+'Send me regulatory update newsletters (optional)':'규제 동향 뉴스레터 받기 (선택)','Send inquiry':'문의 보내기',
+'Privacy policy':'개인정보처리방침','Cookie settings':'쿠키 설정','Imprint':'사업자 정보'
+};
 let lang='en';
+const L=(en,ja,ko)=>lang=='ja'?ja:lang=='ko'?ko:en;
+const ADDR={
+ en:'426, Doosan The Front Misa, 11, Misagangbyeonjungang-ro,<br>Hanam-si, Gyeonggi-do 12939, Republic of Korea<br>Tel +82-31-791-4167<br>jn.cha@ijnc.co.kr',
+ ko:'경기도 하남시 미사강변중앙로 11<br>두산더프론트미사 426호 (우 12939)<br>전화 031-791-4167<br>jn.cha@ijnc.co.kr'};
 const setLang=l=>{lang=l;document.documentElement.lang=l;
- document.querySelectorAll('[data-ja]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.textContent;el.textContent=l=='ja'?el.dataset.ja:el.dataset.en});
- $('#l-en').setAttribute('aria-pressed',l=='en');$('#l-ja').setAttribute('aria-pressed',l=='ja');
- $('#f-msg').placeholder=l=='ja'?'グレード、数量、希望納期など':'Grade, quantity, required delivery date…';
+ document.querySelectorAll('[data-ja]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.textContent;const en=el.dataset.en;el.textContent=l=='ja'?el.dataset.ja:l=='ko'?(KO[en]??en):en});
+ ['en','ko','ja'].forEach(k=>$('#l-'+k).setAttribute('aria-pressed',k==l));
+ $('#f-msg').placeholder=L('Grade, quantity, required delivery date…','グレード、数量、希望納期など','등급, 수량, 희망 납기 등');
+ $('#f-cas').placeholder=L('e.g. 7664-39-3, HF 49% EL grade','例：7664-39-3、HF 49% ELグレード','예: 7664-39-3, HF 49% EL 등급');
+ $('#addr').innerHTML=l=='ko'?ADDR.ko:ADDR.en;
+ $('#tel').textContent=l=='ko'?'전화 031-791-4167':'Tel +82-31-791-4167';
+ $('#err').textContent='';
  try{localStorage.setItem('mc-lang',l)}catch(e){}};
-$('#l-en').onclick=()=>setLang('en');$('#l-ja').onclick=()=>setLang('ja');
-try{if(localStorage.getItem('mc-lang')=='ja')setLang('ja')}catch(e){}
+['en','ko','ja'].forEach(k=>$('#l-'+k).onclick=()=>setLang(k));
+let start='ko';
+try{const s=localStorage.getItem('mc-lang');if(s=='en'||s=='ja'||s=='ko')start=s}catch(e){}
+setLang(start);
 
 $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
 $('#nav').addEventListener('click',e=>{if(e.target.closest('a')){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}});
@@ -463,10 +531,9 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
  const req=['f-name','f-co','f-mail','f-cty','f-msg'].filter(id=>!$('#'+id).value.trim());
  const mailBad=$('#f-mail').value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#f-mail').value);
  if(req.length||mailBad||!$('#f-gdpr').checked){
-  $('#err').textContent=lang=='ja'?'必須項目を入力し、プライバシーポリシーに同意してください。':'Please fill in the required fields, use a valid email and accept the privacy policy.';
+  $('#err').textContent=L('Please fill in the required fields, use a valid email and accept the privacy policy.','必須項目を入力し、プライバシーポリシーに同意してください。','필수 항목을 입력하고 개인정보 처리방침에 동의해 주세요.');
   ($('#'+(req[0]||'f-mail'))).focus();return}
- const ja=lang=='ja';
- $('#fbody').innerHTML=`<div class="ok"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--teal)"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><h3 style="font-size:24px;font-weight:500;margin-top:14px">${ja?'お問い合わせを受け付けました（デモ）':'Inquiry received (demo)'}</h3><p style="color:var(--mut);margin-top:8px">${ja?'このプロトタイプでは実際には送信されません。':'Nothing is actually sent from this prototype.'}</p><ol><li>${ja?'担当者を国・種別ごとに割り当て':'A specialist is assigned by country and topic'}</li><li>${ja?'1営業日以内にご返信':'You hear back within one business day'}</li><li>${ja?'サンプル・SDS・お見積りをご案内':'Samples, documents or a quotation follow'}</li></ol></div>`;
+ $('#fbody').innerHTML=`<div class="ok"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--teal)"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><h3 style="font-size:24px;font-weight:500;margin-top:14px">${L('Inquiry received (demo)','お問い合わせを受け付けました（デモ）','문의가 접수되었습니다 (데모)')}</h3><p style="color:var(--mut);margin-top:8px">${L('Nothing is actually sent from this prototype.','このプロトタイプでは実際には送信されません。','이 프로토타입에서는 실제로 전송되지 않습니다.')}</p><ol><li>${L('A specialist is assigned by country and topic','担当者を国・種別ごとに割り当て','국가·문의 유형별로 담당자 배정')}</li><li>${L('You hear back within one business day','1営業日以内にご返信','1영업일 이내 회신')}</li><li>${L('Samples, documents or a quotation follow','サンプル・SDS・お見積りをご案内','샘플·SDS·견적 안내')}</li></ol></div>`;
 });
 }
 </script>
