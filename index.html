@@ -349,23 +349,24 @@ footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
    </div>
    <p class="promise"><span id="tel">Tel +82-31-791-4167</span> · <a href="mailto:jn.cha@ijnc.co.kr">jn.cha@ijnc.co.kr</a></p>
   </div>
-  <form id="form" novalidate>
+  <form id="form" action="https://formspree.io/f/xyejpegn" method="POST" novalidate>
+   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
    <div id="fbody">
     <b data-ja="お問い合わせ種別">What can we help you with?</b>
     <div class="tabs" id="tabs" role="group" aria-label="Inquiry type"></div>
     <div class="fg">
-     <label class="f"><span><span data-ja="氏名">Full name</span> <em>*</em></span><input id="f-name" required autocomplete="name"></label>
-     <label class="f"><span><span data-ja="会社・機関名">Company / institution</span> <em>*</em></span><input id="f-co" required autocomplete="organization"></label>
-     <label class="f"><span><span data-ja="メールアドレス">Business email</span> <em>*</em></span><input id="f-mail" type="email" required autocomplete="email"></label>
+     <label class="f"><span><span data-ja="氏名">Full name</span> <em>*</em></span><input id="f-name" name="name" required autocomplete="name"></label>
+     <label class="f"><span><span data-ja="会社・機関名">Company / institution</span> <em>*</em></span><input id="f-co" name="company" required autocomplete="organization"></label>
+     <label class="f"><span><span data-ja="メールアドレス">Business email</span> <em>*</em></span><input id="f-mail" name="email" type="email" required autocomplete="email"></label>
      <label class="f"><span><span data-ja="国">Country</span> <em>*</em></span>
-      <select id="f-cty" required><option value="" data-ja="選択してください">Select</option><option>Korea</option><option>Japan</option><option>United States</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Belgium</option><option>Italy</option><option>Other EU</option><option>Other</option></select></label>
-     <label class="f w" id="cas-row"><span data-ja="CAS番号・製品名（任意）">CAS no. or product name (optional)</span><input id="f-cas" placeholder="e.g. 7664-39-3, HF 49% EL grade"></label>
-     <label class="f w"><span><span data-ja="お問い合わせ内容">Message</span> <em>*</em></span><textarea id="f-msg" required placeholder="Grade, quantity, required delivery date…"></textarea></label>
+      <select id="f-cty" name="country" required><option value="" data-ja="選択してください">Select</option><option>Korea</option><option>Japan</option><option>United States</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Belgium</option><option>Italy</option><option>Other EU</option><option>Other</option></select></label>
+     <label class="f w" id="cas-row"><span data-ja="CAS番号・製品名（任意）">CAS no. or product name (optional)</span><input id="f-cas" name="cas_or_product" placeholder="e.g. 7664-39-3, HF 49% EL grade"></label>
+     <label class="f w"><span><span data-ja="お問い合わせ内容">Message</span> <em>*</em></span><textarea id="f-msg" name="message" required placeholder="Grade, quantity, required delivery date…"></textarea></label>
     </div>
-    <label class="chk"><input type="checkbox" id="f-gdpr" required><span data-ja="プライバシーポリシーに同意します（GDPR／個人情報保護法）。">I agree to the privacy policy (GDPR / APPI). We use your data only to answer this inquiry.</span></label>
-    <label class="chk"><input type="checkbox" id="f-mkt"><span data-ja="規制動向ニュースレターを受け取る（任意）">Send me regulatory update newsletters (optional)</span></label>
+    <label class="chk"><input type="checkbox" id="f-gdpr" name="privacy_consent" value="yes" required><span data-ja="プライバシーポリシーに同意します（GDPR／個人情報保護法）。">I agree to the privacy policy (GDPR / APPI). We use your data only to answer this inquiry.</span></label>
+    <label class="chk"><input type="checkbox" id="f-mkt" name="newsletter" value="yes"><span data-ja="規制動向ニュースレターを受け取る（任意）">Send me regulatory update newsletters (optional)</span></label>
     <p id="err" style="color:#d6336c;font-size:14px;margin-top:12px" role="alert"></p>
-    <button class="btn pri" type="submit" data-ja="送信する">Send inquiry</button>
+    <button class="btn pri" type="submit" id="send" data-ja="送信する">Send inquiry</button>
    </div>
   </form>
  </div>
@@ -533,7 +534,21 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
  if(req.length||mailBad||!$('#f-gdpr').checked){
   $('#err').textContent=L('Please fill in the required fields, use a valid email and accept the privacy policy.','必須項目を入力し、プライバシーポリシーに同意してください。','필수 항목을 입력하고 개인정보 처리방침에 동의해 주세요.');
   ($('#'+(req[0]||'f-mail'))).focus();return}
- $('#fbody').innerHTML=`<div class="ok"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--teal)"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><h3 style="font-size:24px;font-weight:500;margin-top:14px">${L('Inquiry received (demo)','お問い合わせを受け付けました（デモ）','문의가 접수되었습니다 (데모)')}</h3><p style="color:var(--mut);margin-top:8px">${L('Nothing is actually sent from this prototype.','このプロトタイプでは実際には送信されません。','이 프로토타입에서는 실제로 전송되지 않습니다.')}</p><ol><li>${L('A specialist is assigned by country and topic','担当者を国・種別ごとに割り当て','국가·문의 유형별로 담당자 배정')}</li><li>${L('You hear back within one business day','1営業日以内にご返信','1영업일 이내 회신')}</li><li>${L('Samples, documents or a quotation follow','サンプル・SDS・お見積りをご案内','샘플·SDS·견적 안내')}</li></ol></div>`;
+ const btn=$('#send');
+ if(btn.disabled)return;
+ const fd=new FormData($('#form'));
+ const type=tabs[tab][0];
+ fd.set('inquiry_type',`${type} / ${KO[type]??type}`);
+ fd.set('site_language',lang);
+ fd.set('_subject',`[JNC 홈페이지 문의] ${KO[type]??type} - ${$('#f-co').value.trim()}`);
+ if(tab>1)fd.delete('cas_or_product');
+ btn.disabled=true;const label=btn.textContent;btn.textContent=L('Sending…','送信中…','보내는 중…');
+ $('#err').textContent='';
+ fetch($('#form').action,{method:'POST',body:fd,headers:{Accept:'application/json'}})
+  .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw new Error((j.errors||[]).map(x=>x.message).join(', ')||('HTTP '+r.status));done()}))
+  .catch(err=>{btn.disabled=false;btn.textContent=label;
+   $('#err').textContent=L('Sorry, your inquiry could not be sent. Please try again, or email jn.cha@ijnc.co.kr directly.','送信できませんでした。再度お試しいただくか、jn.cha@ijnc.co.kr まで直接メールでお問い合わせください。','문의를 보내지 못했습니다. 다시 시도하시거나 jn.cha@ijnc.co.kr 로 직접 메일을 보내 주세요.')+(err&&err.message?` (${err.message})`:'')});
+ function done(){$('#fbody').innerHTML=`<div class="ok"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--teal)"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><h3 style="font-size:24px;font-weight:500;margin-top:14px">${L('Thank you. Your inquiry has been sent.','お問い合わせを送信しました。ありがとうございます。','문의가 접수되었습니다. 감사합니다.')}</h3><p style="color:var(--mut);margin-top:8px">${L('Our team will reply to the email address you entered.','ご入力のメールアドレス宛にご返信いたします。','입력하신 이메일 주소로 답변드리겠습니다.')}</p><ol><li>${L('A specialist is assigned by country and topic','担当者を国・種別ごとに割り当て','국가·문의 유형별로 담당자 배정')}</li><li>${L('You hear back within one business day','1営業日以内にご返信','1영업일 이내 회신')}</li><li>${L('Samples, documents or a quotation follow','サンプル・SDS・お見積りをご案内','샘플·SDS·견적 안내')}</li></ol></div>`;}
 });
 }
 </script>
