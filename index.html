@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chemical distributor website</title>
-<meta name="claude:search" content="A full homepage prototype for a B2B distributor of research reagents and semiconductor-grade chemicals, aimed at buyers in Europe and Japan. Visitors browse a dropdown menu, product lines, storage and logistics steps, compliance cards and a contact form, and can switch between English, Korean and Japanese. Clean white and deep navy corporate look with a wafer and glass bottle illustration; a corporate website mock-up or landing page.">
+<title>JNC website</title>
+<meta name="claude:search" content="A full homepage prototype for a B2B distributor of research reagents and semiconductor-grade chemicals, aimed at buyers in Europe and Japan. Visitors browse a dropdown menu, product lines, storage and logistics steps, compliance cards, a contact form and a directions page with a map, and can switch between English, Korean and Japanese. Clean white and deep navy corporate look with a wafer and glass bottle illustration; a corporate website mock-up or landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+JP:wght@300;400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +57,9 @@ nav li:hover .dd,nav li:focus-within .dd{display:block}
 .hd .btn{min-height:40px;padding:0 16px;font-size:15px}
 .menu{display:none;font:inherit;background:none;border:1px solid var(--line);color:inherit;border-radius:4px;min-height:40px;padding:0 12px}
 @media(max-width:1080px){nav{display:none}nav.open{display:block;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);max-height:80vh;overflow:auto}nav.open>ul{flex-direction:column;padding:8px 16px}nav.open .dd{display:block;position:static;box-shadow:none;border:0;padding:0 0 8px 12px}.menu{display:block;margin-left:auto}.hd .btn.pri{display:none}}
+
+.lang,.menu,.hd .logo{flex:none}.lang button,.menu,.hd .btn{white-space:nowrap}
+@media(max-width:480px){.hd{gap:10px}.lang button{padding:0 9px}}
 
 /* hero */
 .hero{background:var(--navy);color:#eaf1f6;position:relative;overflow:hidden}
@@ -180,6 +183,36 @@ form .btn{margin-top:22px;width:100%;justify-content:center}
 .ok ol{text-align:left;display:inline-grid;gap:10px;margin:22px 0 0;padding-left:20px}
 @media(max-width:900px){.ctg{grid-template-columns:1fr}}
 @media(max-width:560px){.fg{grid-template-columns:1fr}}
+
+/* directions */
+.lochead{background:var(--navy);color:#eaf1f6;padding-block:clamp(36px,5vw,64px)}
+.lochead h1{font-size:clamp(32px,4.4vw,48px)}
+.lochead .lead{color:#b5c6d4}
+.locg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px}
+.mapbox{position:relative;min-height:460px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--alt)}
+#nmap{position:absolute;inset:0}
+#nmap iframe{width:100%;height:100%;border:0;display:block}
+#mapmsg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:var(--alt)}
+#mapmsg[hidden]{display:none}
+#mapmsg svg{width:52px;height:52px;color:var(--teal)}
+#mapmsg p{max-width:38ch;color:var(--mut)}
+.info{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px;display:flex;flex-direction:column;gap:22px}
+.info dl{margin:0;display:grid;gap:18px}
+.info dt{font-size:14px;color:var(--mut)}
+.info dd{margin:4px 0 0;font-size:17px}
+.info dd a{text-decoration:none}.info dd a:hover{color:var(--teal)}
+.info .acts{display:grid;gap:10px;margin-top:auto}
+.info .btn{justify-content:center}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.way{border-top:2px solid var(--ink);padding-top:18px}
+.way svg{width:36px;height:36px;color:var(--teal)}
+.way h2{font-size:19px;font-weight:600;margin-top:10px}
+.way p{margin-top:12px}
+.way b,.way span{display:block}
+.way b{font-weight:500}
+.way span{color:var(--mut);margin-top:2px}
+@media(max-width:900px){.locg{grid-template-columns:minmax(0,1fr)}.mapbox{min-height:0;height:min(64vh,400px)}}
+@media(max-width:700px){.ways{grid-template-columns:minmax(0,1fr)}}
 
 footer{background:#06111c;color:#9fb3c4;font-size:14px}
 .fgrid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:32px}
@@ -373,6 +406,42 @@ footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
 </section>
 </main>
 
+<!-- DIRECTIONS PAGE: shown at #location -->
+<main id="loc" hidden>
+<section class="band lochead">
+ <div class="in">
+  <h1 id="loc-h" tabindex="-1" style="outline:none" data-ja="アクセス">Directions</h1>
+  <p class="lead" data-ja="JNC本社へのアクセスをご案内します。ご来社の際は、事前にご連絡ください。">How to reach the JNC head office. Please contact us before you visit.</p>
+ </div>
+</section>
+<section class="band">
+ <div class="in">
+  <div class="locg">
+   <div class="mapbox">
+    <div id="nmap"></div>
+    <div id="mapmsg">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.500C5 14.800 12 22 12 22z"/><circle cx="12" cy="9.500" r="2.600"/></svg>
+     <p id="maptxt" role="status"></p>
+    </div>
+   </div>
+   <div class="info">
+    <dl>
+     <div><dt data-ja="所在地">Address</dt><dd id="loc-addr" data-ja="大韓民国 京畿道 河南市 ミサガンビョンジュンアン路 11、Doosan The Front Misa 426号（〒12939）">426, Doosan The Front Misa, 11, Misagangbyeonjungang-ro, Hanam-si, Gyeonggi-do 12939, Republic of Korea</dd></div>
+     <div><dt data-ja="代表電話">Phone</dt><dd><a href="tel:+82317914167" data-ja="+82-31-791-4167">+82-31-791-4167</a></dd></div>
+     <div><dt data-ja="電話受付時間">Phone hours</dt><dd data-ja="9:00–18:00（KST／JST）">9:00–18:00 (KST / JST)</dd></div>
+    </dl>
+    <div class="acts">
+     <a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%91%90%EC%82%B0%EB%8D%94%ED%94%84%EB%A1%A0%ED%8A%B8%20%EB%AF%B8%EC%82%AC" target="_blank" rel="noopener" data-ja="Googleマップで開く">Open in Google Maps</a>
+     <a class="btn sec" id="navlink" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EC%A4%91%EC%95%99%EB%A1%9C%2011" target="_blank" rel="noopener" data-ja="NAVERマップで開く">Open in NAVER Map</a>
+     <button class="btn sec" id="copyaddr" type="button" data-ja="住所をコピー">Copy address</button>
+    </div>
+   </div>
+  </div>
+  <div class="ways" id="ways"></div>
+ </div>
+</section>
+</main>
+
 <footer class="band" style="padding-block:56px 28px">
  <div class="in">
   <div class="fgrid" id="fgrid">
@@ -405,7 +474,7 @@ const ic={
 const svg=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 // [en, ja]
 const gnb=[
- [['About','会社情報'],'#top',[['Company overview','会社概要'],['CEO message','代表メッセージ'],['History','沿革'],['Global network','グローバル拠点'],['Company profile (会社概要)','会社概要（詳細）']]],
+ [['About','会社情報'],'#top',[['Company overview','会社概要'],['CEO message','代表メッセージ'],['History','沿革'],['Global network','グローバル拠点'],['Company profile (会社概要)','会社概要（詳細）'],['Directions','アクセス','#location']]],
  [['Products','製品'],'#products',[['Research reagents','研究用試薬'],['Semiconductor materials','半導体用材料'],['Brands we distribute','取扱ブランド'],['Product catalogue (PDF)','製品カタログ（PDF）']]],
  [['Quality & compliance','品質・規制対応'],'#quality',[['Quality management','品質マネジメント'],['Certifications','認証一覧'],['Regulatory compliance','法規制対応'],['SDS & CoA request','SDS・CoA請求'],['Lot traceability','ロットトレーサビリティ']]],
  [['Supply chain','サプライチェーン'],'#supply',[['Storage facilities','保管設備'],['Dangerous-goods logistics','危険物物流'],['Global delivery','グローバル配送'],['Export control','輸出管理']]],
@@ -413,8 +482,15 @@ const gnb=[
  [['Insights','インサイト'],'#insights',[['News','ニュース'],['Regulatory updates','規制動向'],['Sustainability / ESG','サステナビリティ']]]
 ];
 const T=(p)=>`data-ja="${p[1]}"`;
-$('#gnb').innerHTML=gnb.map(([n,h,s])=>`<li><a href="${h}" ${T(n)}>${n[0]}</a><ul class="dd">${s.map(x=>`<li><a href="${h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></li>`).join('');
-$('#fgrid').insertAdjacentHTML('beforeend',gnb.slice(0,4).map(([n,h,s])=>`<div><h4 ${T(n)}>${n[0]}</h4><ul>${s.map(x=>`<li><a href="${h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></div>`).join(''));
+$('#gnb').innerHTML=gnb.map(([n,h,s])=>`<li><a href="${h}" ${T(n)}>${n[0]}</a><ul class="dd">${s.map(x=>`<li><a href="${x[2]||h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></li>`).join('');
+$('#fgrid').insertAdjacentHTML('beforeend',gnb.slice(0,4).map(([n,h,s])=>`<div><h4 ${T(n)}>${n[0]}</h4><ul>${s.map(x=>`<li><a href="${x[2]||h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></div>`).join(''));
+
+// directions page: edit the public transport, car and parking text here [en, ja] and its Korean in KO
+$('#ways').innerHTML=[
+ ['<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2 4M15 17l2 4M9 14h.01M15 14h.01"/>',['Subway','地下鉄'],[[['Line 5, Hanam Pungsan Station (or Misa Station)','5号線 河南豊山（ハナムプンサン）駅、または渼沙（ミサ）駅'],['Transfer to a bus or walk from the station (about 15–20 minutes)','下車後、バスに乗り換えまたは徒歩（約15～20分）']]]],
+ ['<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 17v3M17 17v3M8 14h.01M16 14h.01"/>',['Bus','バス'],[[['Costco / Bobath Hospital stop (about 4 minutes on foot)','コストコ／ボバース病院 停留所（徒歩約4分）'],['Buses 5, 81, 112-5 and others','5番、81番、112-5番など']],[['ITECO / Hanam Youth Training Center stop (about 7–9 minutes on foot)','アイテコ／河南市青少年修練館 停留所（徒歩約7～9分）'],['Buses 1-4, 16, 9303 and others','1-4番、16番、9303番など']]]],
+ ['<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V8h3a2.500 2.500 0 0 1 0 5h-3"/>',['Parking','駐車場'],[[['Underground car park in the building','建物内の地下駐車場をご利用いただけます'],['First 30 minutes free. Free parking is provided for visitors to JNC.','30分無料。ご来社のお客様には無料駐車をご用意しています。']]]]
+].map(([d,h,p])=>`<div class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg><h2 ${T(h)}>${h[0]}</h2>${p.map(([a,b])=>`<p><b ${T(a)}>${a[0]}</b><span ${T(b)}>${b[0]}</span></p>`).join('')}</div>`).join('');
 
 $('#stats').innerHTML=[['2023',['Founded','設立']],['55',['Products in range','取扱品目数']],['3',['Countries supplied: Korea, Japan, USA','供給国数（韓国・日本・米国）']],[['10 days','10日'],['International delivery lead time','国際物流リードタイム']]].map(([b,s])=>`<div>${Array.isArray(b)?`<b ${T(b)}>${b[0]}</b>`:`<b>${b}</b>`}<span ${T(s)}>${s[0]}</span></div>`).join('');
 
@@ -504,8 +580,36 @@ const KO={
 'Full name':'이름','Company / institution':'회사·기관명','Business email':'업무용 이메일','Country':'국가','Select':'선택하세요','CAS no. or product name (optional)':'CAS 번호 또는 제품명 (선택)','Message':'문의 내용',
 'I agree to the privacy policy (GDPR / APPI). We use your data only to answer this inquiry.':'개인정보 처리방침에 동의합니다. 입력하신 정보는 문의 답변에만 사용됩니다.',
 'Send me regulatory update newsletters (optional)':'규제 동향 뉴스레터 받기 (선택)','Send inquiry':'문의 보내기',
-'Privacy policy':'개인정보처리방침','Cookie settings':'쿠키 설정','Imprint':'사업자 정보'
+'Privacy policy':'개인정보처리방침','Cookie settings':'쿠키 설정','Imprint':'사업자 정보',
+'Directions':'오시는 길','How to reach the JNC head office. Please contact us before you visit.':'제이앤씨 본사로 오시는 길을 안내합니다. 방문 전에 미리 연락해 주세요.',
+'Address':'주소','426, Doosan The Front Misa, 11, Misagangbyeonjungang-ro, Hanam-si, Gyeonggi-do 12939, Republic of Korea':'경기도 하남시 미사강변중앙로 11, 두산더프론트미사 426호 (우 12939)',
+'Phone':'대표 전화','+82-31-791-4167':'031-791-4167','Phone hours':'전화 응대 시간','Open in Google Maps':'구글 지도에서 보기','Open in NAVER Map':'네이버 지도에서 보기','Copy address':'주소 복사',
+'Subway':'지하철','Line 5, Hanam Pungsan Station (or Misa Station)':'5호선 하남풍산역 (또는 미사역)','Transfer to a bus or walk from the station (about 15–20 minutes)':'하차 후 버스 환승 또는 도보 이동 (약 15~20분 소요)',
+'Bus':'버스','Costco / Bobath Hospital stop (about 4 minutes on foot)':'코스트코 / 보바스병원 정류장 하차 (도보 약 4분)','Buses 5, 81, 112-5 and others':'5번, 81번, 112-5번 등',
+'ITECO / Hanam Youth Training Center stop (about 7–9 minutes on foot)':'아이테코 / 하남시청소년수련관 정류장 하차 (도보 약 7~9분)','Buses 1-4, 16, 9303 and others':'1-4번, 16번, 9303번 등',
+'Parking':'주차 안내','Underground car park in the building':'건물 내 지하주차장 이용 가능','First 30 minutes free. Free parking is provided for visitors to JNC.':'30분 무료 / 방문 고객 무료 주차 지원'
 };
+// Google Maps embed: needs no API key. Google finds the building by name; the street address alone gives no marker.
+const MAP_QUERY='두산더프론트 미사';
+let mapState='loading',mapLang='';
+function mapText(){
+ $('#mapmsg').hidden=mapState=='ready';
+ $('#maptxt').textContent=mapState=='error'?L('The map cannot be shown here. Please use the map buttons to see our location.','ここでは地図を表示できません。地図ボタンから場所をご確認ください。','이 화면에서는 지도를 표시할 수 없습니다. 지도 보기 버튼으로 위치를 확인해 주세요.')
+  :L('Loading map…','地図を読み込み中…','지도를 불러오는 중…');
+}
+const setMap=s=>{if(mapState!='error'){mapState=s;mapText()}};
+// a host page that forbids other sites in frames reports it here
+document.addEventListener('securitypolicyviolation',e=>{if(/frame-src|child-src|default-src/.test(e.effectiveDirective)&&/google/.test(e.blockedURI)){setMap('error');$('#nmap').replaceChildren()}});
+function startMap(){
+ if(mapState=='error'||mapLang==lang)return;
+ mapLang=lang;setMap('loading');
+ const f=document.createElement('iframe');
+ f.title=L('Google map of the JNC head office','JNC本社のGoogleマップ','제이앤씨 본사 구글 지도');
+ f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';
+ f.onload=()=>setMap('ready');
+ f.src=`https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&hl=${lang}&z=16&output=embed`;
+ $('#nmap').replaceChildren(f);
+}
 let lang='en';
 const L=(en,ja,ko)=>lang=='ja'?ja:lang=='ko'?ko:en;
 const ADDR={
@@ -518,12 +622,26 @@ const setLang=l=>{lang=l;document.documentElement.lang=l;
  $('#f-cas').placeholder=L('e.g. 7664-39-3, HF 49% EL grade','例：7664-39-3、HF 49% ELグレード','예: 7664-39-3, HF 49% EL 등급');
  $('#addr').innerHTML=l=='ko'?ADDR.ko:ADDR.en;
  $('#tel').textContent=l=='ko'?'전화 031-791-4167':'Tel +82-31-791-4167';
- $('#err').textContent='';
+ $('#err').textContent='';mapText();if(!$('#loc').hidden)startMap();
  try{localStorage.setItem('mc-lang',l)}catch(e){}};
 ['en','ko','ja'].forEach(k=>$('#l-'+k).onclick=()=>setLang(k));
 let start='ko';
 try{const s=localStorage.getItem('mc-lang');if(s=='en'||s=='ja'||s=='ko')start=s}catch(e){}
 setLang(start);
+
+// #location shows the directions page; every other hash shows the home page at that section
+const route=first=>{
+ const h=location.hash.slice(1),loc=h=='location',was=!$('#loc').hidden;
+ $('#loc').hidden=!loc;$('#top').hidden=loc;
+ if(loc){scrollTo({top:0,behavior:'instant'});if(first!==true)$('#loc-h').focus({preventScroll:true});startMap()}
+ else if(was&&h)document.getElementById(h)?.scrollIntoView({behavior:'instant'});
+};
+addEventListener('hashchange',route);route(true);
+$('#copyaddr').onclick=async()=>{
+ const b=$('#copyaddr'),done=t=>{b.textContent=t;setTimeout(()=>b.textContent=L('Copy address','住所をコピー','주소 복사'),1800)};
+ try{await navigator.clipboard.writeText($('#loc-addr').textContent);done(L('Copied','コピーしました','복사했습니다'))}
+ catch(e){getSelection().selectAllChildren($('#loc-addr'));done(L('Address selected','住所を選択しました','주소를 선택했습니다'))}
+};
 
 $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
 $('#nav').addEventListener('click',e=>{if(e.target.closest('a')){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}});
