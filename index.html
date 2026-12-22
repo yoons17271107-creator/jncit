@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JNC website</title>
-<meta name="claude:search" content="A full homepage prototype for a B2B distributor of research reagents and semiconductor-grade chemicals, aimed at buyers in Europe and Japan. Visitors browse a dropdown menu, product lines, storage and logistics steps, compliance cards, a contact form and a directions page with a map, and can switch between English, Korean and Japanese. Clean white and deep navy corporate look with a wafer and glass bottle illustration; a corporate website mock-up or landing page.">
+<meta name="claude:search" content="A full homepage prototype for a B2B distributor of research reagents and semiconductor-grade chemicals, aimed at buyers in Europe and Japan. Visitors browse a dropdown menu, product lines, a product page with two tabs of reagent and solvent specification tables, an analysis service page with trace metal procedures and detection limits, storage and logistics steps, compliance cards, a contact form and a directions section with a map, and can switch between English, Korean and Japanese. Clean white and deep navy corporate look with a wafer and glass bottle illustration; a corporate website mock-up or landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+JP:wght@300;400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ nav{flex:1}
 nav>ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;justify-content:center}
 nav li{position:relative}
 nav>ul>li>a{display:block;padding:22px 12px;font-size:15px;text-decoration:none;white-space:nowrap}
-nav>ul>li>a:hover{color:var(--teal)}
+nav>ul>li>a:hover,nav>ul>li>a[aria-current]{color:var(--teal)}
 .dd{position:absolute;left:0;top:100%;min-width:250px;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px rgb(0 0 0/.12);padding:10px;list-style:none;margin:0;display:none}
 nav li:hover .dd,nav li:focus-within .dd{display:block}
 .dd a{display:block;padding:9px 12px;border-radius:4px;text-decoration:none;font-size:15px}
@@ -58,6 +58,9 @@ nav li:hover .dd,nav li:focus-within .dd{display:block}
 .menu{display:none;font:inherit;background:none;border:1px solid var(--line);color:inherit;border-radius:4px;min-height:40px;padding:0 12px}
 @media(max-width:1080px){nav{display:none}nav.open{display:block;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);max-height:80vh;overflow:auto}nav.open>ul{flex-direction:column;padding:8px 16px}nav.open .dd{display:block;position:static;box-shadow:none;border:0;padding:0 0 8px 12px}.menu{display:block;margin-left:auto}.hd .btn.pri{display:none}}
 
+nav>ul>li{flex:none}
+@media(min-width:1081px) and (max-width:1240px){nav>ul{gap:0}nav>ul>li>a{padding-inline:7px}.hd{gap:12px}.hd .kname{display:none}}
+@media(min-width:1081px){html[lang=ja] nav>ul{gap:0}html[lang=ja] nav>ul>li>a{padding-inline:7px;font-size:14px;letter-spacing:0}html[lang=ja] .hd{gap:12px}}
 .lang,.menu,.hd .logo{flex:none}.lang button,.menu,.hd .btn{white-space:nowrap}
 @media(max-width:480px){.hd{gap:10px}.lang button{padding:0 9px}}
 
@@ -184,10 +187,117 @@ form .btn{margin-top:22px;width:100%;justify-content:center}
 @media(max-width:900px){.ctg{grid-template-columns:1fr}}
 @media(max-width:560px){.fg{grid-template-columns:1fr}}
 
+/* product page */
+.prhead{background:var(--navy);color:#eaf1f6;padding:clamp(36px,5vw,64px) max(5vw,16px) 0}
+.prhead h1{outline:none;font-size:clamp(32px,4.4vw,48px)}
+.prhead .lead{color:#b5c6d4}
+.ptabs{display:flex;gap:8px;margin-top:36px}
+.ptabs button{font:inherit;font-weight:500;min-height:52px;padding:10px clamp(14px,3vw,28px);border:0;border-radius:6px 6px 0 0;background:#17324d;color:#c9d6e0;cursor:pointer}
+.ptabs button:hover{background:#1f4061;color:#fff}
+.ptabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+#prodpage [role=tabpanel]{padding-top:clamp(36px,5vw,64px)}
+.pintro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);align-items:center}
+.pfig{background:var(--alt);border-radius:8px;display:grid;place-items:center;padding:28px}
+.pfig svg{width:100%;max-width:380px;height:auto}
+.pform{color:var(--teal);font-size:16px;margin-top:8px}
+.pkey{display:flex;flex-wrap:wrap;gap:16px 48px;margin:24px 0}
+.pkey dt{color:var(--mut);font-size:14px}
+.pkey dd{margin:0;font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.3}
+.pkey dd.s{font-size:15px;font-weight:400;color:var(--mut)}
+.pts{margin:0;padding:0;list-style:none}
+.pts li{padding:12px 0;border-top:1px solid var(--line)}
+.th{margin-top:56px;font-size:22px;font-weight:500}
+.tsub{color:var(--mut);margin-top:6px}
+.thr{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+.thr .mono{color:var(--mut)}
+.scroll{overflow-x:auto;margin-top:16px}
+.spec{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.scroll .spec{min-width:600px}
+.spec th,.spec td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:center}
+.spec thead th{background:var(--navy);color:#fff;font-weight:500;border:0}
+.spec tbody th{font-weight:500;text-align:start}
+.spec thead th:first-child{text-align:start}
+.spec tbody tr:hover{background:var(--alt)}
+.tnote{color:var(--mut);font-size:14px;margin-top:12px}
+.pask{margin-top:44px}
+.plead{font-size:clamp(18px,2vw,21px);max-width:62ch;margin-top:16px;line-height:1.65}
+.pwhy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:36px}
+.pwhy p{color:var(--mut);margin-top:10px}
+.apps{margin:16px 0 0;padding:0;list-style:none}
+.apps li{padding:13px 0 13px 28px;border-top:1px solid var(--line);position:relative}
+.apps li:before{content:"";position:absolute;left:4px;top:1.55em;width:8px;height:8px;background:var(--teal);border-radius:50%}
+.pspec{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:24px;align-items:start;margin-top:16px}
+@media(max-width:820px){.pintro,.pwhy,.pspec{grid-template-columns:minmax(0,1fr)}.pfig svg{max-width:300px}#fig-1 svg{max-width:130px}}
+@media(max-width:480px){.spec th,.spec td{padding:11px 8px}.ptabs button{flex:1}}
+
+/* analysis service page: tabs on wide screens, accordion at 820px and below */
+.anacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.anhead .btn.sec{color:#fff}
+.anjump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:clamp(36px,5vw,56px);padding-bottom:28px}
+.anjump a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-top:1px solid #35526e;text-decoration:none}
+.anjump b{display:block;font-weight:500;font-size:17px}
+.anjump small{display:block;color:#b5c6d4;font-size:14px;margin-top:2px}
+.anjump svg{width:22px;height:22px;flex:none;color:#2cc4c4;transition:transform .2s}
+.anjump a:hover{border-color:#2cc4c4}.anjump a:hover svg{transform:translateY(3px)}
+#anpage h4{margin-bottom:0;line-height:1.25}
+#an-over h2{font-size:clamp(26px,3vw,34px)}
+#an-over h2:not(:first-child){margin-top:clamp(52px,7vw,84px)}
+.smp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0 0}
+.smp div{background:var(--alt);border-radius:8px;padding:22px 24px}
+.smp dt{color:var(--mut);font-size:14px}
+.smp dd{margin:6px 0 0;font-size:17px;font-weight:500}
+.sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.sup>div{border-top:2px solid var(--ink);padding-top:18px}
+.sup h3{line-height:1.35}
+.dots{margin:14px 0 0;padding:0;list-style:none}
+.dots li{position:relative;padding:5px 0 5px 20px}
+.dots li:before{content:"";position:absolute;left:2px;top:1.05em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.elg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:28px}
+.els{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.els li{min-width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;background:var(--card);font-weight:500}
+.els.key li{border-color:var(--teal);color:var(--teal)}
+.dhead{background:var(--navy);color:#eaf1f6;padding:clamp(40px,5vw,64px) max(5vw,16px) 0}
+.dhead h2{font-size:clamp(26px,3vw,34px)}
+.dhead .lead{color:#b5c6d4}
+.dtabs{position:sticky;top:67px;z-index:10;margin-top:-1px;background:var(--navy);padding:28px max(5vw,16px) 0}
+.dtabs .ptabs{margin:0}
+.ah{display:none}
+.apanel{padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(48px,7vw,96px)}
+.apanel h3.pt{font-size:clamp(26px,3vw,34px);font-weight:300}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0 0;padding:0;list-style:none;counter-reset:f}
+.flow>li{counter-increment:f;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.flow>li>svg{display:block;width:100%;height:auto;background:var(--alt);color:var(--ink)}
+.flow .tx{padding:18px 20px 20px}
+.flow b{display:block;font-weight:600;line-height:1.4}
+.flow b:before{content:counter(f) ". ";color:var(--teal)}
+.flow p{color:var(--mut);margin-top:8px}
+.react{width:100%;border-collapse:collapse;margin-top:14px}
+.react td{padding:10px 0;border-top:1px solid var(--line)}
+.react td+td{color:var(--mut);padding-left:16px}
+.apanel .scroll .spec{min-width:780px}
+.apanel .scroll .spec th:first-child{position:sticky;left:0}
+.apanel .scroll .spec tbody th:first-child{background:var(--bg);box-shadow:inset 0 -1px var(--line)}
+.docs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.docs .da{display:grid;gap:12px;justify-items:start}
+.docs a:not(.btn){color:var(--teal);font-weight:500}
+@media(max-width:820px){
+.anjump,.smp,.sup,.elg,.flow,.docs{grid-template-columns:minmax(0,1fr)}
+.smp{gap:12px}.anjump{padding-bottom:8px}
+.dhead{padding-bottom:28px}
+.dtabs{display:none}
+.ah{display:block;border-bottom:1px solid var(--line)}
+.ah button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px max(5vw,16px);border:0;background:none;color:inherit;font:inherit;font-size:18px;font-weight:500;text-align:start;cursor:pointer}
+.ah svg{width:22px;height:22px;flex:none;color:var(--teal);transition:transform .2s}
+.ah button[aria-expanded=true]{background:var(--alt)}
+.ah button[aria-expanded=true] svg{transform:rotate(180deg)}
+.ah button:focus-visible{outline-offset:-3px}
+.apanel{border-bottom:1px solid var(--line)}
+.apanel h3.pt{display:none}
+.apanel>.in>.pt+.th{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.anjump svg,.ah svg{transition:none}}
+
 /* directions */
-.lochead{background:var(--navy);color:#eaf1f6;padding-block:clamp(36px,5vw,64px)}
-.lochead h1{font-size:clamp(32px,4.4vw,48px)}
-.lochead .lead{color:#b5c6d4}
 .locg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px}
 .mapbox{position:relative;min-height:460px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--alt)}
 #nmap{position:absolute;inset:0}
@@ -206,7 +316,7 @@ form .btn{margin-top:22px;width:100%;justify-content:center}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
 .way{border-top:2px solid var(--ink);padding-top:18px}
 .way svg{width:36px;height:36px;color:var(--teal)}
-.way h2{font-size:19px;font-weight:600;margin-top:10px}
+.way h3{font-size:19px;font-weight:600;margin-top:10px}
 .way p{margin-top:12px}
 .way b,.way span{display:block}
 .way b{font-weight:500}
@@ -260,7 +370,7 @@ footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
    <p class="lead" data-ja="JNC（ジェイアンドシー）は、研究用試薬と半導体用特殊化学品を韓国・日本・米国の研究機関、大学、半導体メーカーへ供給しています。品質、規制対応、国際物流までワンストップで対応します。">JNC supplies research reagents and semiconductor-grade chemicals to laboratories, universities and fabs in Korea, Japan and the United States, handling quality, compliance and international logistics end to end.</p>
    <div class="acts">
     <a class="btn pri" href="#contact" data-ja="専門スタッフに相談する">Talk to a specialist</a>
-    <a class="btn sec" href="#products" data-ja="製品ラインナップ">Explore products</a>
+    <a class="btn sec" href="#product" data-ja="製品ラインナップ">Explore products</a>
    </div>
   </div>
   <svg viewBox="0 0 500 440" role="img" aria-label="Silicon wafer, high-purity chemical bottle and molecular structure">
@@ -404,18 +514,12 @@ footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
   </form>
  </div>
 </section>
-</main>
 
-<!-- DIRECTIONS PAGE: shown at #location -->
-<main id="loc" hidden>
-<section class="band lochead">
+<!-- 10 DIRECTIONS -->
+<section class="band" id="location">
  <div class="in">
-  <h1 id="loc-h" tabindex="-1" style="outline:none" data-ja="アクセス">Directions</h1>
-  <p class="lead" data-ja="JNC本社へのアクセスをご案内します。ご来社の際は、事前にご連絡ください。">How to reach the JNC head office. Please contact us before you visit.</p>
- </div>
-</section>
-<section class="band">
- <div class="in">
+  <h2 data-ja="アクセス">Directions</h2>
+  <p class="lead" style="margin-bottom:40px" data-ja="JNC本社へのアクセスをご案内します。ご来社の際は、事前にご連絡ください。">How to reach the JNC head office. Please contact us before you visit.</p>
   <div class="locg">
    <div class="mapbox">
     <div id="nmap"></div>
@@ -440,6 +544,95 @@ footer a{text-decoration:none}footer a:hover{color:#2cc4c4}
   <div class="ways" id="ways"></div>
  </div>
 </section>
+</main>
+
+<!-- PRODUCT PAGE: shown at #product, #ultra-purity-grade and #organic-solvent -->
+<main id="prodpage" hidden>
+<section class="prhead">
+ <div class="in">
+  <h1 id="pr-h" tabindex="-1" data-ja="半導体用試薬">Semiconductor Grade Reagents</h1>
+  <p class="lead" data-ja="超微量分析と半導体工程のための高純度試薬・溶剤です。">High-purity reagents and solvents for trace analysis and semiconductor processes.</p>
+  <div class="ptabs" role="tablist" aria-label="Products">
+   <button role="tab" id="pt-1" aria-controls="pp-1" aria-selected="true">Organic solvent</button>
+   <button role="tab" id="pt-0" aria-controls="pp-0" aria-selected="false" tabindex="-1">Ultra purity grade</button>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pp-0" role="tabpanel" aria-labelledby="pt-0">
+ <div class="in">
+  <div class="pintro">
+   <div class="pfig" id="fig-0"></div>
+   <div>
+    <h2>Ultra Purity Reagent</h2>
+    <p class="pform">HNO₃, HCl, HF, H₂O₂</p>
+    <dl class="pkey">
+     <div><dt data-ja="金属不純物">Metal impurities</dt><dd data-ja="10 ppt以下">≤ 10 ppt</dd><dd class="s">0.01 ppb</dd></div>
+     <div><dt data-ja="容量">Volume</dt><dd>500 mL</dd><dd class="s" data-ja="PFA容器">PFA bottle</dd></div>
+    </dl>
+    <ul class="pts">
+     <li data-ja="MS10グレードは、金属不純物を元素ごとに10 ppt（0.01 ppb）以下に抑えた高純度試薬です。ICPやICP/MSで1 ppb以下の試料を分析する用途に適しています。">MS10 grade is a high-purity reagent with each metal impurity held to 10 ppt (0.01 ppb) or less. It suits ICP and ICP/MS analysis of samples at 1 ppb and below.</li>
+     <li data-ja="PFA容器に充填し、全製品を検査したうえで、規格に合格したものだけを出荷します。">It is filled into PFA bottles. Every product is inspected, and only those that meet the specification are shipped.</li>
+     <li data-ja="外装を除くすべての工程を、クラス100以下のクリーンルームで行います。">All steps except outer packing take place in a cleanroom of class 100 or better.</li>
+     <li data-ja="ご要望に応じて濃度を調整できます。">Concentration can be adjusted on request.</li>
+    </ul>
+   </div>
+  </div>
+  <h3 class="th" data-ja="取扱品目">Available products</h3>
+  <p class="tsub">MS10-HNO₃ / MS10-HCl / MS10-HF / MS10-H₂O₂ / MS100-H₂SO₄</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Available products"><table class="spec" id="tb-items"></table></div>
+  <div class="thr"><h3 class="th" data-ja="金属含有量">Metal content</h3><span class="mono">Unit: ppt (pg/g)</span></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Metal content"><table class="spec" id="tb-metal"></table></div>
+  <p class="tnote" data-ja="※ MS100-H₂SO₄（250 mL）は100 ppt未満です。">※ MS100-H₂SO₄ (250 mL) is below 100 ppt.</p>
+  <a class="btn pri pask" href="#contact" data-item="Ultra purity grade (MS10 / MS100)" data-ja="この製品について問い合わせる">Inquire about this product</a>
+ </div>
+</section>
+
+<section class="band" id="pp-1" role="tabpanel" aria-labelledby="pt-1" hidden>
+ <div class="in">
+  <h2>Organic solvent</h2>
+  <p class="plead" data-ja="株式会社JKCが独自の精製技術で生産する高純度NMP（100 ppt以下）です。ppt（pg/g）レベルの有機試料を、炭化などの煩雑な前処理なしに溶解し、ICP/MSやICPで直接分析できます。">High-purity NMP (100 ppt or less) made by JKC with its own purification technology. Organic samples can be dissolved and measured directly by ICP/MS or ICP at ppt (pg/g) level, without laborious pretreatment such as carbonisation.</p>
+  <div class="pwhy">
+   <div><h3 data-ja="NMP（N-メチル-2-ピロリドン）とは">What NMP (N-Methyl-2-Pyrrolidone) does</h3>
+   <p data-ja="沸点が高く熱に安定で、粘性の低い極性溶剤です。有機化合物の溶解に広く使われ、半導体製造に欠かせないフォトレジスト（PR）や、その原料である溶剤、樹脂、感光剤（PAG）、添加剤もよく溶かします。">NMP is a polar solvent with a high boiling point, good thermal stability and low viscosity. It is widely used to dissolve organic compounds, including the photoresist (PR) that chipmaking depends on and the solvents, resins, photoacid generators (PAG) and additives that go into it.</p></div>
+   <div><h3 data-ja="汚染管理が重要な理由">Why contamination control matters</h3>
+   <p data-ja="PRに一定量以上の金属イオンが含まれると、パターン形成時の吸着による残留や、溶解度による拡散で汚染が起こり、回路の電気特性と歩留まりが低下します。そのため、PR完成品だけでなく製造用の原料でも汚染管理の重要性が高まっています。">When metal ions in PR exceed a certain level, they are left behind by adsorption during patterning or spread by diffusion. This degrades the electrical properties of the circuit and lowers yield, so control now extends from finished PR to the materials used to make it.</p></div>
+  </div>
+  <h3 class="th">Application</h3>
+  <ul class="apps">
+   <li>Photo Resist, TMAH (Tetra-Methyl Ammonium Hydroxide), HMDS (HexaMethylene Disilazane)</li>
+   <li data-ja="Deep UV樹脂（KrF、ArF）を含む樹脂類、感光剤（PAG）、添加剤">Resins including Deep UV resins (KrF, ArF), photoacid generators (PAG), additives</li>
+   <li data-ja="自動車用潤滑油中の重金属分析">Heavy metals in automotive lubricants</li>
+   <li data-ja="ペイント・塗料中の重金属分析">Heavy metals in paints and coatings</li>
+   <li data-ja="PVC系プラスチック、酢酸セルロース、ポリスチレンなど高分子化合物中の重金属分析">Heavy metals in polymers such as PVC plastics, cellulose acetate and polystyrene</li>
+  </ul>
+  <div class="thr"><h3 class="th">Specification</h3><span class="mono">Unit: ppt (pg/g)</span></div>
+  <div class="pspec">
+   <div class="pfig" id="fig-1"></div>
+   <table class="spec" id="tb-nmp"></table>
+  </div>
+  <a class="btn pri pask" href="#contact" data-item="Organic solvent (MS100-NMP)" data-ja="この製品について問い合わせる">Inquire about this product</a>
+ </div>
+</section>
+</main>
+
+<!-- ANALYSIS SERVICE PAGE: shown at #analysis, #poly-silicon, #silicon-wafer and #chemical-analysis. Its text is in the script (search for "analysis service page"). -->
+<main id="anpage" hidden>
+<section class="prhead anhead">
+ <div class="in">
+  <h1 id="an-h" tabindex="-1">Analysis Service</h1>
+  <p class="lead" id="an-lead"></p>
+  <div class="anacts" id="an-acts"></div>
+  <div class="anjump" id="an-jump"></div>
+ </div>
+</section>
+<section class="band"><div class="in" id="an-over"></div></section>
+<section id="as-d">
+ <div class="dhead"><div class="in" id="an-dh"></div></div>
+ <div class="dtabs" id="an-bar"><div class="in"><div class="ptabs" role="tablist" aria-label="Trace Metal" id="an-tabs"></div></div></div>
+ <div class="apanels" id="an-panels"></div>
+</section>
+<section class="band esg"><div class="in docs" id="an-docs"></div></section>
 </main>
 
 <footer class="band" style="padding-block:56px 28px">
@@ -475,22 +668,22 @@ const svg=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${
 // [en, ja]
 const gnb=[
  [['About','会社情報'],'#top',[['Company overview','会社概要'],['CEO message','代表メッセージ'],['History','沿革'],['Global network','グローバル拠点'],['Company profile (会社概要)','会社概要（詳細）'],['Directions','アクセス','#location']]],
- [['Products','製品'],'#products',[['Research reagents','研究用試薬'],['Semiconductor materials','半導体用材料'],['Brands we distribute','取扱ブランド'],['Product catalogue (PDF)','製品カタログ（PDF）']]],
- [['Quality & compliance','品質・規制対応'],'#quality',[['Quality management','品質マネジメント'],['Certifications','認証一覧'],['Regulatory compliance','法規制対応'],['SDS & CoA request','SDS・CoA請求'],['Lot traceability','ロットトレーサビリティ']]],
+ [['Products','製品'],'#product',[],[['Organic solvent','Organic solvent','#organic-solvent'],['Ultra purity grade','Ultra purity grade','#ultra-purity-grade']]], // no dropdown; the last list is for the footer
+ [['Analysis service','分析サービス'],'#analysis',[],[['Trace Metal / Poly Silicon','Trace Metal / Poly Silicon','#poly-silicon'],['Trace Metal / Silicon Wafer','Trace Metal / Silicon Wafer','#silicon-wafer'],['Trace Metal / Chemical','Trace Metal / Chemical','#chemical-analysis'],['SDS & CoA request','SDS・CoA請求','#contact',1]]],
  [['Supply chain','サプライチェーン'],'#supply',[['Storage facilities','保管設備'],['Dangerous-goods logistics','危険物物流'],['Global delivery','グローバル配送'],['Export control','輸出管理']]],
  [['Partnership','パートナーシップ'],'#contact',[['For manufacturers','メーカー様へ'],['For buyers','バイヤー様へ'],['Partnership process','提携までの流れ']]],
  [['Insights','インサイト'],'#insights',[['News','ニュース'],['Regulatory updates','規制動向'],['Sustainability / ESG','サステナビリティ']]]
 ];
 const T=(p)=>`data-ja="${p[1]}"`;
-$('#gnb').innerHTML=gnb.map(([n,h,s])=>`<li><a href="${h}" ${T(n)}>${n[0]}</a><ul class="dd">${s.map(x=>`<li><a href="${x[2]||h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></li>`).join('');
-$('#fgrid').insertAdjacentHTML('beforeend',gnb.slice(0,4).map(([n,h,s])=>`<div><h4 ${T(n)}>${n[0]}</h4><ul>${s.map(x=>`<li><a href="${x[2]||h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul></div>`).join(''));
+$('#gnb').innerHTML=gnb.map(([n,h,s])=>`<li><a href="${h}" ${T(n)}>${n[0]}</a>${s.length?`<ul class="dd">${s.map(x=>`<li><a href="${x[2]||h}" ${T(x)}>${x[0]}</a></li>`).join('')}</ul>`:''}</li>`).join('');
+$('#fgrid').insertAdjacentHTML('beforeend',gnb.slice(0,4).map(([n,h,s,foot])=>`<div><h4 ${T(n)}>${n[0]}</h4><ul>${(foot||s).map(x=>`<li><a href="${x[2]||h}"${x[3]?` data-tab="${x[3]}"`:''} ${T(x)}>${x[0]}</a></li>`).join('')}</ul></div>`).join(''));
 
-// directions page: edit the public transport, car and parking text here [en, ja] and its Korean in KO
+// directions section: edit the public transport, car and parking text here [en, ja] and its Korean in KO
 $('#ways').innerHTML=[
  ['<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2 4M15 17l2 4M9 14h.01M15 14h.01"/>',['Subway','地下鉄'],[[['Line 5, Hanam Pungsan Station (or Misa Station)','5号線 河南豊山（ハナムプンサン）駅、または渼沙（ミサ）駅'],['Transfer to a bus or walk from the station (about 15–20 minutes)','下車後、バスに乗り換えまたは徒歩（約15～20分）']]]],
  ['<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 17v3M17 17v3M8 14h.01M16 14h.01"/>',['Bus','バス'],[[['Costco / Bobath Hospital stop (about 4 minutes on foot)','コストコ／ボバース病院 停留所（徒歩約4分）'],['Buses 5, 81, 112-5 and others','5番、81番、112-5番など']],[['ITECO / Hanam Youth Training Center stop (about 7–9 minutes on foot)','アイテコ／河南市青少年修練館 停留所（徒歩約7～9分）'],['Buses 1-4, 16, 9303 and others','1-4番、16番、9303番など']]]],
  ['<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V8h3a2.500 2.500 0 0 1 0 5h-3"/>',['Parking','駐車場'],[[['Underground car park in the building','建物内の地下駐車場をご利用いただけます'],['First 30 minutes free. Free parking is provided for visitors to JNC.','30分無料。ご来社のお客様には無料駐車をご用意しています。']]]]
-].map(([d,h,p])=>`<div class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg><h2 ${T(h)}>${h[0]}</h2>${p.map(([a,b])=>`<p><b ${T(a)}>${a[0]}</b><span ${T(b)}>${b[0]}</span></p>`).join('')}</div>`).join('');
+].map(([d,h,p])=>`<div class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg><h3 ${T(h)}>${h[0]}</h3>${p.map(([a,b])=>`<p><b ${T(a)}>${a[0]}</b><span ${T(b)}>${b[0]}</span></p>`).join('')}</div>`).join('');
 
 $('#stats').innerHTML=[['2023',['Founded','設立']],['55',['Products in range','取扱品目数']],['3',['Countries supplied: Korea, Japan, USA','供給国数（韓国・日本・米国）']],[['10 days','10日'],['International delivery lead time','国際物流リードタイム']]].map(([b,s])=>`<div>${Array.isArray(b)?`<b ${T(b)}>${b[0]}</b>`:`<b>${b}</b>`}<span ${T(s)}>${s[0]}</span></div>`).join('');
 
@@ -498,7 +691,7 @@ const lines=[
  ['r',['Research reagents','研究用試薬'],['For universities, institutes and R&D labs','大学・研究機関・R&D部門向け'],[[['Analytical reagents','分析用試薬'],'ACS · HPLC · LC-MS'],[['Organic & inorganic','有機・無機化学品'],'GR · EP'],[['Biochemicals','生化学試薬'],'Molecular biology'],[['Reference standards','標準物質'],'ISO 17034']]],
  ['s',['Semiconductor materials','半導体用材料'],['For fabs, display and electronics makers','半導体・ディスプレイ・電子部品メーカー向け'],[[['Ultra-pure solvents','超高純度溶剤'],'EL · UP grade'],[['Acids & etchants','酸・エッチング液'],'ppt-level metals'],[['Precursors','プリカーサー'],'ALD · CVD'],[['Cleaning chemicals','洗浄薬液'],'Clean-room packed']]]
 ];
-$('#lines').innerHTML=lines.map(([c,t,d,r])=>`<article class="pl ${c}"><div class="top"><h3 style="font-size:24px;font-weight:500" ${T(t)}>${t[0]}</h3><p ${T(d)}>${d[0]}</p></div><ul>${r.map(([n,g])=>`<li><span ${T(n)}>${n[0]}</span><span class="mono">${g}</span></li>`).join('')}</ul><div class="ft"><a href="#contact" data-ja="ラインナップを見る・問い合わせる →">View line-up and inquire →</a></div></article>`).join('');
+$('#lines').innerHTML=lines.map(([c,t,d,r])=>`<article class="pl ${c}"><div class="top"><h3 style="font-size:24px;font-weight:500" ${T(t)}>${t[0]}</h3><p ${T(d)}>${d[0]}</p></div><ul>${r.map(([n,g])=>`<li><span ${T(n)}>${n[0]}</span><span class="mono">${g}</span></li>`).join('')}</ul><div class="ft"><a href="#product" data-ja="ラインナップを見る・問い合わせる →">View line-up and inquire →</a></div></article>`).join('');
 
 $('#brands').innerHTML=['Brand A','Brand B','Brand C','Brand D','Brand E','Brand F','Brand G','Brand H','Brand I','Brand J','Brand K','Brand L'].map((b,i)=>`<div><span>${b}${i%3==0?'<small data-ja="正規代理店">Authorised</small>':''}</span></div>`).join('');
 
@@ -511,7 +704,7 @@ const comp=[
  [['Japan','日本'],['JP','JP'],[['CSCL (化審法)','化審法','New-substance notification support','新規化学物質の届出支援'],['ISHA (安衛法)','安衛法','SDS and labelling in Japanese','日本語SDS・ラベル'],['Poisonous & Fire Service Acts','毒劇法・消防法','Compliant storage and handling','法令に沿った保管・取扱い']]],
  [['Global','グローバル'],['Global','共通'],[['GHS-aligned SDS','GHS準拠SDS','16-section format, multilingual','16項目・多言語'],['Export control','輸出管理','Dual-use screening per shipment','出荷ごとの該非判定'],['Conflict minerals','紛争鉱物','CMRT available on request','CMRTを提供']]]
 ];
-$('#comp').innerHTML=comp.map(([r,f,l])=>`<div class="cc"><span class="flag" ${T(f)}>${f[0]}</span><h3 ${T(r)}>${r[0]}</h3><ul>${l.map(x=>`<li><span data-ja="${x[1]}">${x[0]}</span><small data-ja="${x[3]}">${x[2]}</small></li>`).join('')}</ul><a class="btn sec" href="#contact" data-ja="SDS・CoAを請求">Request SDS / CoA</a></div>`).join('');
+$('#comp').innerHTML=comp.map(([r,f,l])=>`<div class="cc"><span class="flag" ${T(f)}>${f[0]}</span><h3 ${T(r)}>${r[0]}</h3><ul>${l.map(x=>`<li><span data-ja="${x[1]}">${x[0]}</span><small data-ja="${x[3]}">${x[2]}</small></li>`).join('')}</ul><a class="btn sec" href="#contact" data-tab="1" data-ja="SDS・CoAを請求">Request SDS / CoA</a></div>`).join('');
 
 $('#bars').innerHTML=[[['Returnable containers in use','リターナブル容器の使用率'],62],[['Shipments consolidated by route','輸送ルート集約率'],78],[['Renewable power at warehouse','倉庫の再エネ電力比率'],45],[['Suppliers with ESG assessment','ESG評価済みサプライヤー'],84]].map(([n,v])=>`<div class="bar"><label><b style="font-weight:500" ${T(n)}>${n[0]}</b><span>${v}%</span></label><div><i style="width:${v}%"></i></div></div>`).join('');
 
@@ -530,7 +723,7 @@ const KO={
 'Contact us':'문의하기','Menu':'메뉴',
 'About':'회사소개','Company overview':'회사 개요','CEO message':'CEO 인사말','History':'연혁','Global network':'글로벌 네트워크','Company profile (会社概要)':'회사 상세 정보',
 'Products':'제품','Research reagents':'연구용 시약','Semiconductor materials':'반도체용 소재','Brands we distribute':'취급 브랜드','Product catalogue (PDF)':'제품 카탈로그 (PDF)',
-'Quality & compliance':'품질·규제 대응','Quality management':'품질경영','Certifications':'인증 현황','Regulatory compliance':'법규 준수','SDS & CoA request':'SDS·CoA 요청','Lot traceability':'로트 추적 관리',
+'Analysis service':'서비스 분석','Certifications':'인증 현황','SDS & CoA request':'SDS·CoA 요청',
 'Supply chain':'공급망·물류','Storage facilities':'보관 시설','Dangerous-goods logistics':'위험물 물류','Global delivery':'글로벌 배송','Export control':'수출 통제',
 'Partnership':'파트너십','For manufacturers':'제조사 파트너','For buyers':'구매 고객','Partnership process':'파트너십 절차',
 'Insights':'인사이트','News':'뉴스','Regulatory updates':'규제 동향','Sustainability / ESG':'지속가능경영 / ESG',
@@ -587,8 +780,116 @@ const KO={
 'Subway':'지하철','Line 5, Hanam Pungsan Station (or Misa Station)':'5호선 하남풍산역 (또는 미사역)','Transfer to a bus or walk from the station (about 15–20 minutes)':'하차 후 버스 환승 또는 도보 이동 (약 15~20분 소요)',
 'Bus':'버스','Costco / Bobath Hospital stop (about 4 minutes on foot)':'코스트코 / 보바스병원 정류장 하차 (도보 약 4분)','Buses 5, 81, 112-5 and others':'5번, 81번, 112-5번 등',
 'ITECO / Hanam Youth Training Center stop (about 7–9 minutes on foot)':'아이테코 / 하남시청소년수련관 정류장 하차 (도보 약 7~9분)','Buses 1-4, 16, 9303 and others':'1-4번, 16번, 9303번 등',
-'Parking':'주차 안내','Underground car park in the building':'건물 내 지하주차장 이용 가능','First 30 minutes free. Free parking is provided for visitors to JNC.':'30분 무료 / 방문 고객 무료 주차 지원'
+'Parking':'주차 안내','Underground car park in the building':'건물 내 지하주차장 이용 가능','First 30 minutes free. Free parking is provided for visitors to JNC.':'30분 무료 / 방문 고객 무료 주차 지원',
+'Semiconductor Grade Reagents':'반도체용 시약',
+'High-purity reagents and solvents for trace analysis and semiconductor processes.':'초미량 분석과 반도체 공정을 위한 고순도 시약과 용매입니다.',
+'Metal impurities':'금속 불순물','≤ 10 ppt':'10 ppt 이하','Volume':'용량','PFA bottle':'PFA 용기',
+'MS10 grade is a high-purity reagent with each metal impurity held to 10 ppt (0.01 ppb) or less. It suits ICP and ICP/MS analysis of samples at 1 ppb and below.':'MS10 등급은 금속 불순물을 원소별 10 ppt(0.01 ppb) 이하로 관리한 고순도 시약입니다. ICP와 ICP/MS로 1 ppb 이하의 시료를 분석할 때 적합합니다.',
+'It is filled into PFA bottles. Every product is inspected, and only those that meet the specification are shipped.':'PFA 용기에 담으며, 전 제품을 검사해 규격에 합격한 것만 납품합니다.',
+'All steps except outer packing take place in a cleanroom of class 100 or better.':'외부 포장을 뺀 전 공정을 Class 100 이하의 클린룸에서 진행합니다.',
+'Concentration can be adjusted on request.':'요청하시면 농도를 변경해 드립니다.',
+'Available products':'취급품목','Metal content':'금속 함량','※ MS100-H₂SO₄ (250 mL) is below 100 ppt.':'※ MS100-H₂SO₄ (250 mL)은 100 ppt 미만입니다.',
+'Inquire about this product':'이 제품 문의하기',
+'High-purity NMP (100 ppt or less) made by JKC with its own purification technology. Organic samples can be dissolved and measured directly by ICP/MS or ICP at ppt (pg/g) level, without laborious pretreatment such as carbonisation.':'㈜JKC가 자체 정제 기술로 생산하는 고순도 NMP(100 ppt 이하)입니다. ppt(pg/g) 수준의 유기 시료를 탄화 같은 번거로운 전처리 없이 용해해 ICP/MS와 ICP로 바로 분석할 수 있습니다.',
+'What NMP (N-Methyl-2-Pyrrolidone) does':'NMP(N-Methyl-2-Pyrrolidone)란',
+'NMP is a polar solvent with a high boiling point, good thermal stability and low viscosity. It is widely used to dissolve organic compounds, including the photoresist (PR) that chipmaking depends on and the solvents, resins, photoacid generators (PAG) and additives that go into it.':'끓는점이 높아 열에 안정하고 점성이 낮은 극성 용매입니다. 유기화합물을 녹이는 데 널리 쓰이며, 반도체 제조에 꼭 필요한 포토레지스트(PR)와 그 원료인 용매, 수지(resin), 감광제(PAG), 첨가제도 잘 녹입니다.',
+'Why contamination control matters':'오염 관리가 중요한 이유',
+'When metal ions in PR exceed a certain level, they are left behind by adsorption during patterning or spread by diffusion. This degrades the electrical properties of the circuit and lowers yield, so control now extends from finished PR to the materials used to make it.':'PR에 금속 이온이 일정량 넘게 들어 있으면 패턴 형성 중에 흡착되어 남거나 확산되어 오염을 일으키고, 회로의 전기적 특성과 수율을 떨어뜨립니다. 그래서 PR 완제품은 물론 제조에 쓰는 원료까지 오염 관리가 중요해지고 있습니다.',
+'Resins including Deep UV resins (KrF, ArF), photoacid generators (PAG), additives':'Deep UV resin(KrF, ArF)을 포함한 resin류, 감광제(PAG), 첨가제',
+'Heavy metals in automotive lubricants':'자동차 윤활유의 중금속 분석','Heavy metals in paints and coatings':'페인트·도료의 중금속 분석',
+'Heavy metals in polymers such as PVC plastics, cellulose acetate and polystyrene':'PVC 계열 플라스틱, cellulose acetate, polystyrene 등 고분자 화합물의 중금속 분석'
 };
+
+// ---- analysis service page: every text is [English, Japanese, Korean] ----
+const table=(head,rows)=>`<thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([a,...r])=>`<tr><th scope="row">${a}</th>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+const X=(tag,t,at='')=>{if(typeof t=='string')return `<${tag} ${at}>${t}</${tag}>`;KO[t[0]]=t[2];return `<${tag} ${at} data-ja="${t[1]}">${t[0]}</${tag}>`};
+const dots=l=>`<ul class="dots">${l.map(t=>X('li',t)).join('')}</ul>`;
+const down='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const AN=['Trace Metal / Poly Silicon','Trace Metal / Silicon Wafer','Trace Metal / Chemical'],AH=['poly-silicon','silicon-wafer','chemical-analysis'];
+const askAn=['Request an analysis','分析を依頼する','분석 의뢰하기'],askDoc=['Request SDS / CoA','SDS・CoAを請求','SDS·CoA 요청'];
+
+$('#an-lead').outerHTML=X('p',['JKC draws on long experience in analysis and sampling to deliver accurate, precise results.','株式会社JKCが、豊富な分析経験とサンプリング技術をもとに、正確で精密な分析結果をご提供します。','㈜JKC가 풍부한 분석 경험과 샘플링 기술로 정확하고 정밀한 분석 결과를 제공합니다.'],'class="lead"');
+$('#an-acts').innerHTML=X('a',askAn,'class="btn pri" href="#contact" data-item="Analysis Service"')+X('a',askDoc,'class="btn sec" href="#contact" data-tab="1"');
+$('#an-jump').innerHTML=[['Surface and bulk metals','表面・バルクの金属','표면·벌크 금속 분석'],['Wafer surface by VPD-ICP/MS','VPD-ICP/MSによるウェーハ表面分析','VPD-ICP/MS 웨이퍼 표면 분석'],['Acids, DIW and organic materials','酸・DIW・有機材料','산·DIW·유기 재료 분석']].map((d,i)=>`<a href="#${AH[i]}"><span><b>${AN[i]}</b>${X('small',d)}</span>${down}</a>`).join('');
+
+const el=s=>s.split(' ').map(e=>`<li>${e}</li>`).join('');
+$('#an-over').innerHTML=X('h2',['Samples we accept','分析できる試料','분석 가능한 시료'])
+ +`<dl class="smp">${[[['Semiconductor equipment materials and parts','半導体装置関連の材料・部品','반도체 장비 관련 재료·부품·소재'],'Silicon wafer, SiC wafer, Poly Silicon, Graphite, Quartz'],['Chemical',['Acid, Solvent, polymer resins','Acid、Solvent、高分子樹脂類','Acid, Solvent, 고분자 수지류']],[['Water','水','물'],'DIW']].map(([a,b])=>`<div>${X('dt',a)+X('dd',b)}</div>`).join('')}</dl>`
+ +X('h2',['Analysis support','分析サポート','분석지원 서비스'])
+ +`<div class="sup">${[
+  [['Chemicals and DIW by ICP/MS, from ppq to ppb','ICP/MSによるppq～ppbレベルの薬品・DIW分析','ICP/MS를 이용한 ppq~ppb 수준의 약품류·DIW 분석'],[
+   ['Ultra-trace metal ions at ppq level in acids and DIW, using preconcentration','濃縮技術による、酸・DIW中のppqレベル極微量金属イオン分析','농축 기술로 Acid와 DIW 속 ppq 수준의 극미량 금속 이온 분석'],
+   ['Metal contamination in solvents, using NMP dilution','NMP希釈技術による溶剤の金属汚染分析','NMP Dilution 기술로 Solvent류의 금속 오염 분석'],
+   ['Metal contamination in electronic materials such as photoresist and novolac resin, using NMP dissolution','NMP溶解技術による、フォトレジストやノボラック樹脂など電子材料の金属汚染分析','NMP Dissolution 기술로 photo resist, novolac 수지 등 전자 재료의 금속 오염 분석']]],
+  [['Poly silicon for semiconductors and solar','半導体・太陽電池用ポリシリコン分析','반도체·Solar용 Poly Silicon 분석'],[
+   ['Metal ions on wafer surfaces by VPD-ICP/MS (6, 8, 12 inch and other sizes)','VPD-ICP/MSによる半導体ウェーハ表面の金属イオン分析（6・8・12インチ、その他サイズ）','VPD-ICP/MS로 반도체 Wafer 표면의 금속 이온 분석 (6, 8, 12 inch, 기타 size)'],
+   ['Metal ions on the surface and in the bulk of poly silicon','ポリシリコン表面・バルクの金属イオン分析','Poly Silicon 표면과 Bulk의 금속 이온 분석'],
+   ['Metal contamination in TCS (trichlorosilane, SiHCl₃)','TCS（トリクロロシラン、SiHCl₃）の金属汚染分析','TCS(trichlorosilane, SiHCl₃)의 금속 오염 분석']]],
+  [['Analysis with university partners','産学連携による分析','산학 연계 분석'],[
+   ['VOC by ATD-GC-MS, GC-MS, Ion Chromatography','ATD-GC-MSによるVOC分析、GC-MS、Ion Chromatography','ATD-GC-MS를 이용한 VOC 분석, GC-MS, Ion Chromatography'],
+   ['Physical characterisation by SEM, TEM and SIMS','SEM、TEM、SIMSなどによる物性評価','SEM, TEM, SIMS 등 물성 평가']]]
+ ].map(([h,l])=>`<div>${X('h3',h)+dots(l)}</div>`).join('')}</div>`
+ +X('h2',['Detected elements','検出元素','검출원소'])
+ +`<div class="elg"><div>${X('h3',['11 elements','11元素','11원소'])}<ul class="els key">${el('Na Al K Ca Cr Cu Fe Mg Ni Ti Zn')}</ul>${dots([
+   ['Mobile metals such as Na and K, and Ca, which lower GOI (Gate Oxide Integrity)','Na、Kなどの可動性金属や、GOI（Gate Oxide Integrity）を低下させるCa','Na, K 같은 mobile metal과 Ca처럼 GOI(Gate Oxide Integrity)를 떨어뜨리는 물질'],
+   ['Ni, Cu and Cr, which dissolve in silicon or form silicides','シリコンに溶解、またはシリサイドを形成するNi、Cu、Cr','Ni, Cu, Cr처럼 silicon에 녹거나 silicide를 만드는 물질'],
+   ['Fe, which acts as an electron trap charge and lowers yield','電子トラップとして働き、歩留まりを下げるFe','Fe처럼 electron trap charge로 작용해 수율을 떨어뜨리는 물질']])}</div>
+  <div>${X('h3',['40 elements or more','40元素以上','40원소 이상'])}<ul class="els">${el('Li Be B Na Mg Al K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Rb Sr Zr Nb Mo Rh Ag Cd Sn Sb Cs Ba Ta W Pt Au Pb Bi')}</ul>${dots([['Other elements can be added on request','ご要望に応じて元素を追加できます','요청하시면 원하는 원소를 추가해 분석합니다']])}</div></div>`;
+
+$('#an-dh').innerHTML=X('h2',['Trace metal analysis by sample','試料別 微量金属分析','시료별 미량 금속 분석'])+X('p',['Choose a sample type to see the procedure and detection limits.','試料を選ぶと、分析手順と検出限界をご覧いただけます。','시료를 선택하면 분석 절차와 검출 한계를 볼 수 있습니다.'],'class="lead"');
+$('#an-tabs').innerHTML=AN.map((n,i)=>`<button role="tab" id="at-${i}" aria-controls="ap-${i}">${n}</button>`).join('');
+
+// process drawings
+const pic=(label,s)=>`<svg viewBox="0 0 300 160" role="img" aria-label="${label}" font-family="IBM Plex Sans,sans-serif" font-size="12" text-anchor="middle">${s}</svg>`;
+const si=(x,t1,t2,s='')=>`<text x="${x+42}" y="28" fill="currentColor">${t1}</text><text x="${x+42}" y="44" fill="currentColor">${t2}</text>${s}<rect x="${x}" y="100" width="84" height="32" fill="#2459e6"/><text x="${x+42}" y="120" fill="#fff" font-weight="500">Si sub</text>`;
+const icpms=pic('ICP-MS',`<ellipse cx="150" cy="143" rx="104" ry="6" fill="#0b1f33" opacity=".14"/><rect x="56" y="34" width="188" height="106" rx="7" fill="#fff" stroke="#b9c8d3" stroke-width="1.500"/><rect x="56" y="34" width="14" height="106" rx="5" fill="#0b8f8f"/><rect x="84" y="50" width="88" height="54" rx="3" fill="#0b1f33"/><path d="M92 96h12l4-26 4 26h12l4-36 4 36h10l4-16 4 16h14" fill="none" stroke="#2cc4c4" stroke-width="2" stroke-linejoin="round"/><rect x="186" y="50" width="44" height="54" rx="3" fill="#e4ecf1"/><path d="M192 77h12c8 0 10-9 22-9-6 5-6 13 0 18-12 0-14-9-22-9z" fill="#f2b632"/><text x="150" y="126" fill="#0b1f33" font-weight="600">ICP-MS</text>`);
+const beaker=(x,y,s='')=>`${s}<path d="M${x} ${y}v26q0 4 4 4h28q4 0 4-4v-26z" fill="#59b7e8"/><ellipse cx="${x+18}" cy="${y}" rx="18" ry="5" fill="#a5dbf5"/>`;
+const steam=x=>`<path d="M${x+10} 58c-5-7 5-11 0-19M${x+26} 58c-5-7 5-11 0-19" fill="none" stroke="currentColor" stroke-width="1.500" stroke-dasharray="3 3"/>`;
+const PIC={
+ pre:pic('Metal contamination, oxidation with H₂O₂, dissolution with HF',si(12,'Metal','contamination','<ellipse cx="54" cy="97" rx="15" ry="5" fill="#8a2f2a"/>')+si(108,'Oxidation','H₂O₂','<ellipse cx="150" cy="93" rx="15" ry="5" fill="#8a2f2a"/><ellipse cx="150" cy="90" rx="21" ry="10" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><rect x="108" y="97" width="84" height="4" fill="#d8413a"/>')+si(204,'Dissolution','HF')),
+ mat:pic('Hot plate, then recovery solution',`${[22,64,106].map(x=>beaker(x,72,steam(x))).join('')}<path d="M14 104h136v22H14z" fill="#0b1f33"/><text x="82" y="119" fill="#fff" font-weight="500">Hot plate</text><path d="M26 126v14M138 126v14" stroke="#0b1f33" stroke-width="8"/><path d="M160 88h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/><text x="236" y="28" fill="currentColor">Recovery solution</text>${[186,218,250].map(x=>`<g transform="translate(${x} 0)"><path d="M10 38h8v24l-4 10-4-10z" fill="#fff" stroke="#0b1f33"/><circle cx="14" cy="82" r="6" fill="#f2b632"/><path d="M0 96v20q0 4 4 4h20q4 0 4-4V96z" fill="#59b7e8"/><ellipse cx="14" cy="96" rx="14" ry="4" fill="#a5dbf5"/></g>`).join('')}<path d="M180 120h106v10H180z" fill="#2459e6"/>`),
+ vpd:pic('Initial wafer, vapor phase etching, collection of contamination',si(12,'Initial','wafer','<rect x="12" y="84" width="84" height="16" fill="#59b7e8"/><text x="54" y="96" fill="#0b1f33">SiO₂</text>')+si(108,'Vapor phase','etching','<path d="M120 52v24m-4-5 4 5 4-5M140 52v24m-4-5 4 5 4-5M160 52v24m-4-5 4 5 4-5M180 52v24m-4-5 4 5 4-5" fill="none" stroke="currentColor" stroke-width="1.500"/><rect x="108" y="84" width="84" height="16" fill="#d8413a"/>')+si(204,'Collection of','contamination','<rect x="250" y="84" width="38" height="16" fill="#d8413a"/><circle cx="246" cy="86" r="14" fill="#f2b632"/>')),
+ scan:pic('Droplet scan over the wafer, then collection in a Teflon bottle',`<circle cx="86" cy="82" r="60" fill="#2459e6"/><path d="M86 82m0-8a8 8 0 1 1-8 8c0-10 8-18 18-18a20 20 0 0 1 0 40c-18 0-32-14-32-30s14-30 32-30a34 34 0 0 1 34 34c0 22-18 38-40 38S46 100 46 78s18-42 40-42" fill="none" stroke="#c4d4ff" stroke-width="1.500"/><circle cx="86" cy="82" r="7" fill="#f2b632"/><circle cx="86" cy="36" r="7" fill="#f2b632"/><path d="M158 82h28m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="234" cy="38" r="7" fill="#f2b632"/><path d="M210 66h48v54q0 6-6 6h-36q-6 0-6-6z" fill="#e4ecf1" stroke="#8fa5b5" stroke-width="1.500"/><path d="M211 94h46v26q0 5-5 5h-36q-5 0-5-5z" fill="#59b7e8"/><ellipse cx="234" cy="66" rx="24" ry="6" fill="#fff" stroke="#8fa5b5" stroke-width="1.500"/><text x="234" y="146" fill="currentColor">Teflon bottle</text>`)
+};
+const flow=l=>`<ol class="flow">${l.map(([p,b,t])=>`<li>${p}<div class="tx"><b>${b}</b>${t.map(x=>X('p',x)).join('')}</div></li>`).join('')}</ol>`;
+const MET=['','Na','Mg','Al','K','Ca','Ti','Cr','Mn','Fe','Ni','Cu','Zn','Ba'];
+const limit=rows=>`<div class="thr"><h4 class="th">Detection limit</h4><span class="mono">Unit: ppt (pg/g)</span></div><div class="scroll" tabindex="0" role="region" aria-label="Detection limit"><table class="spec">${table(MET,rows)}</table></div>`;
+const duo=l=>`<div class="pwhy">${l.map(([h,b])=>`<div><h4 style="margin-top:0;font-size:19px;font-weight:600">${h}</h4>${dots(b)}</div>`).join('')}</div>`;
+const DL=['10','10','1','1','10','10','1','1','10','10','1','1','1'];
+const PAN=[
+ `<h4 class="th">Surface Analysis</h4>${flow([
+  [PIC.pre,'Pretreatment of Silicon or Polysilicon',[['A surface analysis solution (DIW + H₂O₂ + HF) dissolves the metal ions.','表面汚染分析液（DIW＋H₂O₂＋HF）で金属イオンを溶解します。','표면 오염 분석용액(DIW+H₂O₂+HF)으로 금속 이온 물질을 녹입니다.']]],
+  [PIC.mat,'Elimination of Si matrix',[['Si residue left in the solution is removed (HF + HNO₃).','溶液中に残るSi残渣を除去します（HF＋HNO₃）。','용액에 남은 Si residue를 제거합니다(HF+HNO₃).']]],
+  [icpms,'Analysis by ICP-MS',[['The sample is measured by ICP/MS.','ICP/MSで分析します。','ICP/MS로 분석합니다.']]]])}
+ <table class="react">${[['H₂O₂ → HO₂⁻ + H⁺','Dissociation of peroxide'],['Si + 2HO₂⁻ → 2OH⁻ + SiO₂','Oxidation reaction of Si by HO₂⁻'],['SiO₂ + 6HF → H₂SiF₆ + 2H₂O','Etching of SiO₂ by HF'],['SiO₂ + 4HF → SiF₄ + 2H₂O']].map((r,i)=>`<tr><td>${r[0]}</td>${r[1]?`<td${i==2?' rowspan="2"':''}>${r[1]}</td>`:''}</tr>`).join('')}</table>
+ <h4 class="th">Bulk Analysis</h4>${duo([
+  ['1. Surface cleaning',[['Crush the sample to a suitable size','試料を適切な大きさに破砕','시료를 알맞은 크기로 파쇄'],['Remove all surface contamination with an etchant (HF + HNO₃)','表面エッチング液（HF＋HNO₃）で表面の汚染物質を完全に除去','표면 식각액(HF+HNO₃)으로 표면의 오염물질을 완전히 제거']]],
+  ['2. Poly silicon digestion & Analysis',[['Digest the sample in mixed acid (HNO₃ + HF)','混酸（HNO₃＋HF）で試料を分解','혼산 용액(HNO₃+HF)으로 시료 분해'],['Remove the silicon matrix, then cool','シリコンマトリックスを除去し、放冷','Silicon Matrix를 제거하고 방랭'],['Recover in 5% HNO₃ and measure by ICP/MS','5% HNO₃溶液で回収し、ICP/MSで分析','5% HNO₃ 용액으로 회수해 ICP/MS로 분석']]]])}
+ ${limit([['Surface',...DL],['Bulk',...DL]])}`,
+ `${X('p',['With VPD-ICP/MS equipment and skilled analysts, JKC measures metal contamination on silicon wafers.','株式会社JKCは、VPD-ICP/MSなどの装置と熟練した分析技術で、シリコンウェーハの金属汚染を分析します。','㈜JKC가 보유한 VPD-ICP/MS 장비와 숙련된 분석 기술로 실리콘 웨이퍼의 금속 오염을 분석합니다.'],'class="plead"')}
+ <dl class="pkey"><div>${X('dt',['Level that harms yield','歩留まりに影響する濃度','수율에 영향을 주는 농도'])}${X('dd',['> 10¹⁰','10¹⁰超','10¹⁰ 초과'])}<dd class="s">atoms/cm²</dd></div><div>${X('dt',['Measurable by VPD-ICP/MS down to','VPD-ICP/MSで測定できる濃度','VPD-ICP/MS로 분석 가능한 농도'])}${X('dd',['10⁸','10⁸まで','10⁸까지'])}<dd class="s">atoms/cm²</dd></div></dl>
+ <div class="pwhy"><div>${X('h4',['Why metals on the wafer matter','ウェーハの金属汚染が問題になる理由','웨이퍼 금속 오염을 관리하는 이유'],'style="margin-top:0;font-size:19px;font-weight:600"')}${X('p',['Metal impurities above 10¹⁰ atoms/cm² on the wafer surface generally shorten carrier lifetime, weaken the dielectric breakdown of the gate oxide and cause leakage current at the P-N junction. The result is lower yield.','ウェーハ表面の金属不純物が10¹⁰ atoms/cm²を超えると、一般にキャリアライフタイムとゲート酸化膜の絶縁破壊耐性が低下し、P-N接合のリーク電流が生じて、歩留まり低下の原因になります。','웨이퍼 표면의 금속 불순물이 10¹⁰ atoms/cm²를 넘으면 일반적으로 carrier life time과 gate oxide의 dielectric breakdown 특성이 떨어지고 P-N junction에 leakage current가 생겨 수율 저하로 이어집니다.'])}</div>
+ <div>${X('h4',['What VPD-ICP/MS is','VPD-ICP/MSとは','VPD-ICP/MS란'],'style="margin-top:0;font-size:19px;font-weight:600"')}${X('p',['Vapor Phase Decomposition – Inductively Coupled Plasma/Mass Spectrometry. It measures metal contamination on the wafer surface accurately and precisely, even at very low levels.','Vapor Phase Decomposition – Inductively Coupled Plasma/Mass Spectrometryの略です。ウェーハ表面の金属汚染を、極めて低い濃度まで正確かつ精密に分析できます。','Vapor Phase Decomposition – Inductively Coupled Plasma/Mass Spectrometry의 약자로, 웨이퍼 표면의 금속 오염을 아주 낮은 농도까지 정확하고 정밀하게 분석하는 기술입니다.'])}</div></div>
+ <h4 class="th">Application</h4><ul class="apps">${[
+  ['Metal contamination on bare wafer surfaces (Ion implantation, Thermal annealing furnace)','ベアウェーハ表面の金属汚染分析（Ion implantation、Thermal annealing furnace）','Bare wafer 표면의 금속 오염 분석 (Ion implantation, Thermal annealing furnace)'],
+  ['Silicon oxide films: Thermal Oxide, CVD, TEOS oxide, SiOC','Thermal Oxide、CVD、TEOS oxide、SiOCなどのシリコン酸化膜','Thermal Oxide, CVD, TEOS oxide, SiOC 등 실리콘 산화막'],
+  ['Nitride films such as Silicon Nitride','Silicon Nitrideなどの窒化膜','Silicon Nitride 등 질화막'],
+  ['Metal contamination by depth in polysilicon film and silicon substrate, using BSE (Bulk Silicon Etch)','BSE（Bulk Silicon Etch）技術による、ポリシリコン膜・シリコン基板の深さ方向の金属汚染評価','BSE(Bulk Silicon Etch) 기술로 Polysilicon film, Silicon substrate의 깊이별 금속 오염량 평가']].map(t=>X('li',t)).join('')}</ul>
+ <h4 class="th">VPD ICP / MS Process</h4>${flow([
+  [PIC.vpd,'Vapor Phase Decomposition (VPD)',[['Inside the VPD chamber, the wafer surface is exposed to HF fume, which dissolves the oxide film completely.','VPDチャンバー内でウェーハ表面を気化したHFにさらし、酸化膜を完全に溶解します。','VPD chamber 안에서 Wafer 표면을 기화된 HF fume에 노출해 산화막을 완전히 녹입니다.']]],
+  [PIC.scan,'Drop scan Collection',[['Once HF has broken down the oxide, the metals stay on the surface. They are scanned and collected with a high-purity mixed solution (HF + H₂O₂ + H₂O).','HFで酸化膜が分解されると、金属汚染物質が表面に残ります。これを高純度の混酸回収液（HF＋H₂O₂＋H₂O）でスキャンして回収します。','산화막이 HF로 분해되면 금속 오염물질이 표면에 남습니다. 이를 고순도 혼산 회수용액(HF+H₂O₂+H₂O)으로 scan해 회수합니다.'],['Only the front side is scanned. The back side is analysed when contamination makes it necessary.','スキャンと回収は表面のみ行い、裏面は汚染を考慮して必要な場合に再分析します。','scan과 회수는 Front side만 진행하고, Back side는 오염을 고려해 필요할 때 다시 분석합니다.']]],
+  [icpms,'Collection Droplet Analysis',[['The collected sample is measured by ICP/MS.','回収した試料をICP/MSで分析します。','회수한 시료를 ICP/MS로 분석합니다.'],['The detection limit varies by element but is 1×10⁹ atoms/cm² or lower.','検出限界は元素により異なりますが、1×10⁹ atoms/cm²以下です。','ICP/MS detection limit은 원소마다 다르지만 1×10⁹ atoms/cm² 이하입니다.']]]])}`,
+ `<h4 class="th">Chemical (Acid) & DIW</h4>${X('p',['Hydrofluoric, nitric, hydrochloric and sulfuric acid and hydrogen peroxide are widely used for cleaning and etching in chipmaking. If they carry too much metal, it can re-adsorb after the process and cut yield sharply. SEMI (Semiconductor Equipment and Materials International) standards call for metal contamination of 10 ppt (pg/g) or less in process chemicals.','フッ酸、硝酸、塩酸、硫酸、過酸化水素などの薬品は、半導体製造の洗浄やエッチングに広く使われます。金属汚染物質が多いと工程後に再吸着し、歩留まりを大きく下げる原因になります。SEMI（Semiconductor Equipment and Materials International）規格では、工程用薬品の金属汚染量を10 ppt（pg/g）以下に保つよう定めています。','불산, 질산, 염산, 황산, 과산화수소 등은 반도체 공정의 세정과 식각에 많이 쓰입니다. 이런 약품에 금속 오염물질이 많으면 공정 뒤에 다시 흡착되어 yield를 크게 떨어뜨립니다. SEMI(Semiconductor Equipment and Materials International) 규격은 공정용 약품의 금속 오염량을 10 ppt(pg/g) 이하로 유지하도록 정하고 있습니다.'],'style="margin-top:14px;max-width:80ch"')}
+ ${X('h4',['Acid pretreatment: most samples are evaporated, taking the matrix into account','酸の前処理：マトリックスを考慮し、多くの試料を蒸発法で分析','산(Acid) 전처리: matrix를 고려해 대부분의 시료를 증발법으로 분석'],'style="margin-top:36px;font-size:19px;font-weight:600"')}
+ <table class="react">${[['ppt (pg/g)',['Concentrate by evaporation','濃縮蒸発','농축 증발 후 분석']],['ppb (ng/g)',['Evaporate','蒸発','증발 후 분석']],['ppb–ppm (µg/g)',['Dilute, then evaporate','希釈後に蒸発','희석 증발 후 분석']]].map(([a,b])=>`<tr><td>${a}</td>${X('td',b)}</tr>`).join('')}</table>
+ <h4 class="th">Organic Material</h4>${X('p',['JKC purifies the NMP it uses for dissolution and dilution to a metal content of 0.05 ppb (ng/g) or less. Most organic compounds used in semiconductors, LCD, LED and OLED can therefore be measured accurately at 0.1 ppb (ng/g) and above.','株式会社JKCは、溶解・希釈に使うNMPの金属含有量を、精製技術により0.05 ppb（ng/g）以下に保っています。そのため、半導体、LCD、LED、OLEDなどに使われる大半の有機合成物質を、0.1 ppb（ng/g）以上の濃度で正確に分析できます。','㈜JKC는 용해와 희석에 쓰는 NMP의 금속 함량을 정제 기술로 0.05 ppb(ng/g) 이하로 유지합니다. 그래서 반도체, LCD, LED, OLED 등에 쓰이는 대부분의 유기합성물질을 0.1 ppb(ng/g) 이상의 농도에서 정확하고 정밀하게 분석할 수 있습니다.'],'style="margin-top:14px;max-width:80ch"')}
+ ${duo([['Application',[['Most organic solvents, water-soluble or fat-soluble','水溶性・脂溶性など大半の有機溶剤','수용성, 지용성 등 대부분의 Organic Solvent류'],['PR (Photo Resist), TMAH, HMDS and others','PR（Photo Resist）、TMAH、HMDSなど','PR(Photo Resist), TMAH, HMDS 등'],['Raw materials such as novolac resin and polyimide','ノボラック樹脂、ポリイミドなどの原料','Novolac 수지, Polyimide 등 원료물질']]],
+  ['Method',[['Liquids: diluted in NMP','液体：NMPで希釈して分析','액상 물질: NMP에 희석 후 분석'],['Solids such as resins: dissolved in NMP or DMAC','樹脂などの固体：NMPまたはDMACなどに溶解して分析','수지류 등 고상 물질: NMP 또는 DMAC 등에 용해 후 분석']]]])}
+ ${limit([['Acid','0.1','0.1','0.1','1.0','1.0','1.0','0.1','0.1','0.1','0.1','0.1','0.1','0.1'],['Solvent',...Array(13).fill('100')]])}`
+];
+$('#an-panels').innerHTML=PAN.map((h,i)=>`<h3 class="ah"><button type="button" id="ah-${i}" aria-controls="ap-${i}">${AN[i]}${down}</button></h3><div class="apanel" id="ap-${i}"><div class="in"><h3 class="pt">${AN[i]}</h3>${h}${X('a',askAn,`class="btn pri pask" href="#contact" data-item="Analysis Service: ${AN[i]}"`)}</div></div>`).join('');
+$('#an-docs').innerHTML=`<div>${X('h2',['Need an SDS or CoA?','SDS・CoAが必要ですか？','SDS·CoA가 필요하신가요?'])+X('p',['Send us the product name or CAS number and we will send the safety data sheet (SDS) or certificate of analysis (CoA).','製品名またはCAS番号をお知らせください。安全データシート（SDS）や分析証明書（CoA）をお送りします。','제품명이나 CAS 번호를 남겨 주시면 물질안전보건자료(SDS)와 시험성적서(CoA)를 보내드립니다.'],'class="lead"')}</div><div class="da">${X('a',askDoc,'class="btn pri" href="#contact" data-tab="1"')+X('a',['See EU and Japan compliance','EU・日本の規制対応を見る','EU·일본 규제 대응 보기'],'href="#quality"')}</div>`;
+
 // Google Maps embed: needs no API key. Google finds the building by name; the street address alone gives no marker.
 const MAP_QUERY='두산더프론트 미사';
 let mapState='loading',mapLang='';
@@ -622,20 +923,75 @@ const setLang=l=>{lang=l;document.documentElement.lang=l;
  $('#f-cas').placeholder=L('e.g. 7664-39-3, HF 49% EL grade','例：7664-39-3、HF 49% ELグレード','예: 7664-39-3, HF 49% EL 등급');
  $('#addr').innerHTML=l=='ko'?ADDR.ko:ADDR.en;
  $('#tel').textContent=l=='ko'?'전화 031-791-4167':'Tel +82-31-791-4167';
- $('#err').textContent='';mapText();if(!$('#loc').hidden)startMap();
+ $('#err').textContent='';mapText();if(mapLang)startMap();
  try{localStorage.setItem('mc-lang',l)}catch(e){}};
 ['en','ko','ja'].forEach(k=>$('#l-'+k).onclick=()=>setLang(k));
 let start='ko';
 try{const s=localStorage.getItem('mc-lang');if(s=='en'||s=='ja'||s=='ko')start=s}catch(e){}
 setLang(start);
 
-// #location shows the directions page; every other hash shows the home page at that section
+// load the Google map only when the visitor gets near the directions section
+const mapSeen=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){mapSeen.disconnect();startMap()}},{rootMargin:'400px'});
+mapSeen.observe($('#nmap'));
+
+// product page tables: values as given by the supplier, JKC
+$('#tb-items').innerHTML=table(['Description','Assay (%)','UN No','CAS No','Class / PG'],[
+ ['MS10-HNO₃','HNO₃, 65~70','2031','7697-37-2','8 / II'],
+ ['MS10-HCl','HCl, 30~35','1050','7647-01-0','8 / II'],
+ ['MS10-HF','HF, 49~50','1790','7664-39-3','8 / II'],
+ ['MS10-H₂O₂','H₂O₂, 29~30','2014','7722-84-1','8 / II'],
+ ['MS100-H₂SO₄ (250 mL)','H₂SO₄, 96','1830','7664-93-9','8 / II']]);
+$('#tb-metal').innerHTML=table(['','MS10-HNO₃','MS10-HCl','MS10-HF','MS10-H₂O₂'],[
+ ['Al (Aluminum)',10],['Ca (Calcium)',10],['Fe (Iron)',10],['Ni (Nickel)',10],['Others',5]].map(([n,v])=>[n,...Array(4).fill('&lt;'+v)]));
+$('#tb-nmp').innerHTML=table(['','Unit','Spec','Result'],[
+ ['Na (Sodium)',50],['Al (Aluminum)',10],['Ca (Calcium)',50],['Cr (Chromium)',10],['Cu (Copper)',10],['Fe (Iron)',50],['K (Potassium)',50],['Mg (Magnesium)',10],['Ni (Nickel)',10],['Pb (Lead)',10],['Zn (Zinc)',50],['As (Arsenic)',10],['Hg (Mercury)',10]].map(([n,v])=>[n,'ppt','&lt;100','&lt;'+v]));
+// bottle drawings
+const bottle=(x,c,a,b)=>`<g transform="translate(${x} 0)"><ellipse cx="60" cy="232" rx="54" ry="7" fill="#0b1f33" opacity=".14"/><rect x="36" y="8" width="48" height="36" rx="5" fill="#fff" stroke="#b9c8d3" stroke-width="1.5"/><path d="M46 12v28M56 12v28M66 12v28M76 12v28" stroke="#d5dfe6" stroke-width="2"/><path d="M40 44h40v10c18 6 30 16 30 36v128q0 12-12 12H22q-12 0-12-12V90c0-20 12-30 30-36z" fill="#eef4f7" stroke="#b9c8d3" stroke-width="1.5"/><path d="M88 60c12 7 20 14 20 30v128q0 10-10 10H84z" fill="#c9d8e2" opacity=".55"/><rect x="10" y="102" width="100" height="92" fill="#fff"/><path d="M10 104h100M10 192h100" stroke="${c}" stroke-width="4"/><text x="60" y="140" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="17" font-weight="600" fill="#0b1f33">${a}</text><text x="60" y="164" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#4d5e6e">${b}</text></g>`;
+$('#fig-0').innerHTML=`<svg viewBox="0 0 376 244" role="img" aria-label="MS10-HF, MS10-HNO₃, MS10-HCl">${bottle(4,'#d8413a','MS10','HF')+bottle(128,'#5a55b8','MS10','HNO₃')+bottle(252,'#2f8a55','MS10','HCl')}</svg>`;
+$('#fig-1').innerHTML=`<svg viewBox="0 0 120 244" role="img" aria-label="MS100-NMP" style="max-width:190px">${bottle(0,'#d8413a','MS100','NMP')}</svg>`;
+
+// Pages: #product and #analysis, plus one hash per tab, each show their page; every other hash shows the home page
+const PAGES=[{root:'product',page:'#prodpage',head:'#pr-h',subs:['ultra-purity-grade','organic-solvent']},{root:'analysis',page:'#anpage',head:'#an-h',subs:AH}];
+const wide=matchMedia('(min-width:821px)');
+let shown=null,byTab=false,an=-1;
+const showProduct=i=>[0,1].forEach(k=>{$('#pp-'+k).hidden=k!=i;$('#pt-'+k).setAttribute('aria-selected',k==i);$('#pt-'+k).tabIndex=k==i?0:-1});
+// wide: tabs, one always open. narrow: accordion, all may be closed
+const showAnalysis=()=>{const w=wide.matches,cur=w&&an<0?0:an;AH.forEach((_,k)=>{const on=k==cur,p=$('#ap-'+k);
+ p.hidden=!on;p.setAttribute('role',w?'tabpanel':'region');p.setAttribute('aria-labelledby',(w?'at-':'ah-')+k);
+ $('#at-'+k).setAttribute('aria-selected',on);$('#at-'+k).tabIndex=on?0:-1;$('#ah-'+k).setAttribute('aria-expanded',on)})};
+wide.addEventListener('change',showAnalysis);showAnalysis();
 const route=first=>{
- const h=location.hash.slice(1),loc=h=='location',was=!$('#loc').hidden;
- $('#loc').hidden=!loc;$('#top').hidden=loc;
- if(loc){scrollTo({top:0,behavior:'instant'});if(first!==true)$('#loc-h').focus({preventScroll:true});startMap()}
- else if(was&&h)document.getElementById(h)?.scrollIntoView({behavior:'instant'});
+ const h=location.hash.slice(1),pg=PAGES.find(p=>p.root==h||p.subs.includes(h))||null,i=pg?pg.subs.indexOf(h):-1,was=shown,tabbed=byTab;
+ byTab=false;shown=pg;
+ $('#top').hidden=!!pg;PAGES.forEach(p=>$(p.page).hidden=p!==pg);
+ document.querySelectorAll('#gnb>li>a').forEach(a=>pg&&a.getAttribute('href')=='#'+pg.root?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(!pg){if(was){const el=h&&document.getElementById(h);el&&h!='top'?el.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}return}
+ if(pg.root=='product')showProduct(i<0?1:i);else{an=i;showAnalysis()}
+ if(pg!==was){scrollTo({top:0,behavior:'instant'});if(first!==true)$(pg.head).focus({preventScroll:true})}
+ if(pg.root!='analysis'||i<0)return;
+ const b=$('#ah-'+i);
+ if(!tabbed){(wide.matches?$('#as-d'):b).scrollIntoView(pg!==was?{behavior:'instant'}:{});return}
+ // a tab was used: keep the start of the new panel in view
+ if(wide.matches){const d=$('#an-panels').getBoundingClientRect().top-68-$('#an-bar').offsetHeight;if(d<0)scrollBy({top:d,behavior:'instant'})}
+ else{const y=b.getBoundingClientRect().top;if(y<72||y>innerHeight*.6)b.scrollIntoView({behavior:'instant'})}
 };
+const pick=h=>{if(location.hash!='#'+h){byTab=true;location.hash=h}};
+[0,1].forEach(k=>{
+ $('#pt-'+k).onclick=()=>pick(PAGES[0].subs[k]);
+ $('#pt-'+k).onkeydown=e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();$('#pt-'+(1-k)).focus();pick(PAGES[0].subs[1-k])}};
+});
+AH.forEach((h,k)=>{
+ $('#at-'+k).onclick=()=>pick(h);
+ $('#at-'+k).onkeydown=e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?2:0;if(d){e.preventDefault();const n=(k+d)%3;$('#at-'+n).focus({preventScroll:true});pick(AH[n])}};
+ $('#ah-'+k).onclick=()=>pick($('#ah-'+k).getAttribute('aria-expanded')=='true'?'analysis':h);
+});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
+ // links that prepare the inquiry form: data-tab = inquiry type, data-item = product or service
+ if((a.dataset.tab||a.dataset.item)&&$('#f-cas')){$('#tab-'+(a.dataset.tab||0)).click();if(a.dataset.item)$('#f-cas').value=a.dataset.item}
+ const h=a.getAttribute('href');
+ if(shown&&h=='#'+shown.root)scrollTo({top:0});
+ else if(shown&&h==location.hash)route();
+});
 addEventListener('hashchange',route);route(true);
 $('#copyaddr').onclick=async()=>{
  const b=$('#copyaddr'),done=t=>{b.textContent=t;setTimeout(()=>b.textContent=L('Copy address','住所をコピー','주소 복사'),1800)};
