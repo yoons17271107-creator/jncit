@@ -67,8 +67,8 @@ footer .logo{flex-wrap:wrap}
 @media(max-width:374px){.hd{gap:8px;padding-inline:12px}.hd .mark{height:22px}.hd .lang button{padding:0 6px;font-size:13px}.menu{padding:0 9px;font-size:14px}}
 
 /* shared: navy bands, button rows, cards, three-column grids */
-.hero,.log,.ct,.prhead,.dhead{background:var(--navy);color:#eaf1f6}
-:is(.hero,.log,.ct,.prhead,.dhead) .lead{color:#b5c6d4}
+.hero,.ct,.prhead,.dhead{background:var(--navy);color:#eaf1f6}
+:is(.hero,.ct,.prhead,.dhead) .lead{color:#b5c6d4}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .row.far{margin-top:44px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
@@ -105,26 +105,9 @@ footer .logo{flex-wrap:wrap}
 .pl .hd2{padding:24px 28px 8px}.pl .hd2 h3{font-size:24px;font-weight:500}.pl .hd2 p{color:var(--mut);margin-top:8px}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
 
-/* logistics */
-.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:44px;counter-reset:s}
-.st{position:relative;padding:0 14px 0 0}
-.st:before{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:#24405b}
-.st:last-child:before{display:none}
-.st .dot{width:44px;height:44px;border-radius:50%;background:#123150;border:2px solid #2cc4c4;display:grid;place-items:center;position:relative}
-.st .dot svg{width:22px;height:22px}
-/* menu links point at single cards: mark the card */
+/* cards of the About section; menu links point at single cards: mark the card */
 .cc:target{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
-.st h3{font-size:16px;margin-top:16px}
-.st p{font-size:14px;color:#9fb3c4;margin-top:6px;line-height:1.5}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;border-top:1px solid #24405b;padding-top:32px}
-.kpis b{font-size:clamp(28px,3vw,38px);font-weight:300;color:#2cc4c4;display:block}
-.kpis span{color:#9fb3c4;font-size:15px}
-@media(max-width:1000px){.steps{grid-template-columns:1fr;gap:22px}.st{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:0}.st:before{top:44px;bottom:-22px;left:21px;width:2px;height:auto;right:auto}.st h3{margin-top:0;grid-column:2}.st p{grid-column:2}.st .dot{grid-row:span 2}}
-@media(max-width:700px){.kpis{grid-template-columns:1fr}}
-
-/* compliance */
 .cc{border:1px solid var(--line);border-radius:8px;padding:28px;background:var(--card);display:flex;flex-direction:column}
-.cc .flag{font-size:14px;color:var(--mut)}
 .cc h3{margin-top:6px;font-size:22px;font-weight:500}
 .cc ul{list-style:none;padding:0;margin:20px 0 24px}
 .cc li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
@@ -138,19 +121,10 @@ footer .logo{flex-wrap:wrap}
 .cc li small{display:block;color:var(--mut);font-size:13px}
 .cc .btn{margin-top:auto;align-self:flex-start}
 
-/* esg + industries */
+/* tinted band + industries */
 .esg{background:var(--alt)}
-.esgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
-.bars{display:grid;gap:22px}
-.bar label{display:flex;justify-content:space-between;font-size:15px}
-.bar label span{color:var(--mut)}
-.bar div{height:10px;background:var(--line);border-radius:5px;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal);border-radius:5px}
-@media(max-width:820px){.esgg{grid-template-columns:1fr}}
-/* while the sample rates and news are hidden */
-.esgg:not(:has(.bars)){grid-template-columns:minmax(0,1fr)}
-#esg+#about{background:var(--bg)}
-.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px)}
+#industries+#about{background:var(--bg)}
+.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .ind svg{width:40px;height:40px;color:var(--teal)}
 .ind h3{margin-top:12px}
 .ind p{color:var(--mut);font-size:15px;margin-top:6px}
@@ -313,11 +287,12 @@ form .btn{margin-top:22px;width:100%;justify-content:center}
 .hs b:before{content:none}.hs .tx{display:block}.hs .tx span{display:block;color:var(--mut);margin-top:6px}.hs .tx small{display:block;color:var(--teal);font-size:14px;font-weight:500;margin-top:12px}
 @media(prefers-reduced-motion:reduce){.anjump svg,.ah svg{transition:none}}
 
-/* MSDS page */
+/* MSDS: page and home section */
 #msdspage .prhead{padding-bottom:clamp(36px,5vw,64px)}
+#ms-home .basis{margin-top:36px}
 .basis{border:1px solid var(--line);border-radius:8px;background:var(--alt);padding:clamp(20px,3vw,32px)}
 .basis b{font-weight:600}
-.basis h2{font-size:17px;font-weight:600;margin-top:22px}
+.basis .bh{font-size:17px;font-weight:600;margin-top:22px}
 .basis ol{margin:10px 0 0;padding-left:1.4em}
 .basis li{padding:3px 0}
 .msnote{margin-top:22px}
@@ -462,7 +437,7 @@ dialog .btn{margin-top:28px}
 <section class="trust" style="padding-inline:max(5vw,16px)">
  <div class="in">
   <div class="stats" id="stats"></div>
-  <p class="note">※ <span data-sample data-ja="上記以外の数値（倉庫・ESG）とニュースは表示用のサンプルです。">Figures other than those above (warehouse, ESG) and the news are sample content.</span> <span data-ja="認証は取得後に掲載予定です。">Certifications will be listed once obtained.</span></p>
+  <p class="note">※ <span data-sample data-ja="ニュースは表示用のサンプルです。">The news is sample content.</span> <span data-ja="認証は取得後に掲載予定です。">Certifications will be listed once obtained.</span></p>
  </div>
 </section>
 
@@ -478,39 +453,11 @@ dialog .btn{margin-top:28px}
 <!-- ANALYSIS SERVICE -->
 <section class="band esg" id="services"><div class="in" id="an-home"></div></section>
 
-<!-- LOGISTICS -->
-<section class="band log" id="supply">
- <div class="in">
-  <h2 data-ja="入荷から納品まで、途切れない安全管理">Safe from receipt to your loading dock</h2>
-  <p class="lead" data-ja="温度管理、危険物の分別保管、国際規格に準拠した輸送。すべてのロットを追跡できます。">Temperature control, segregated hazardous storage and certified dangerous-goods transport, with every lot traceable.</p>
-  <div class="steps" id="steps"></div>
-  <div class="kpis" id="kpis" data-sample></div>
- </div>
-</section>
+<!-- MSDS: same content as the MSDS page -->
+<section class="band" id="msds-files"><div class="in" id="ms-home"></div></section>
 
-<!-- COMPLIANCE -->
-<section class="band" id="quality">
- <div class="in">
-  <h2 data-ja="規制対応を、標準装備に">Compliance built in, not bolted on</h2>
-  <p class="lead" data-ja="EU・日本の化学品規制に対応したSDS、CoA、ラベリングを提供します。">SDS, CoA and labelling aligned with EU and Japanese chemical regulations, available on request.</p>
-  <div class="three" id="comp"></div>
- </div>
-</section>
-
-<!-- ESG + INDUSTRIES -->
-<section class="band esg" id="esg">
- <div class="in">
-  <div class="esgg">
-   <div>
-   <h2 data-ja="持続可能なサプライチェーンへ">Towards a lower-impact supply chain</h2>
-    <p class="lead" data-ja="容器の回収・再利用、輸送ルートの最適化、PFAS規制への先行対応を進めています。">Container take-back, optimised routing and early action on PFAS restrictions, reported every year.</p>
-    <a class="btn sec" href="#form" data-tab="3" data-item="ESG report" style="margin-top:26px" data-ja="ESGレポートを請求">Request ESG report</a>
-   </div>
-   <div class="bars" id="bars" data-sample></div>
-  </div>
-  <div class="inds" id="inds"></div>
- </div>
-</section>
+<!-- INDUSTRIES -->
+<section class="band esg" id="industries"><div class="in inds" id="inds"></div></section>
 
 <!-- INSIGHTS -->
 <section class="band" id="insights" data-sample>
@@ -728,17 +675,11 @@ dialog .btn{margin-top:28px}
 <script>
 {
 const $=s=>document.querySelector(s);
-// warehouse figures, ESG rates and news are samples: enter the real content, then set this to true to show them
+// the news is a sample: enter the real content, then set this to true to show it
 const SAMPLES=false;
 if(!SAMPLES)document.querySelectorAll('[data-sample]').forEach(e=>e.remove());
 const ic={
- box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10" />',
- temp:'<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z M12 9v8"/>',
- warn:'<path d="M12 3l10 18H2z M12 10v5 M12 18v.5"/>',
  doc:'<path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5"/>',
- pack:'<path d="M4 8h16v12H4z M8 8V4h8v4 M9 13h6"/>',
- ship:'<path d="M3 15h18l-3 5H6z M6 15V9h12v6 M12 4v5"/>',
- check:'<path d="M4 12l5 5L20 6"/>',
  lab:'<path d="M9 3h6 M10 3v6L4 20h16l-6-11V3 M7 15h10"/>',
  chip:'<path d="M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4"/>',
  screen:'<path d="M3 5h18v11H3z M8 20h8 M12 16v4"/>',
@@ -754,8 +695,7 @@ const gnb=[
  [['Analysis service','分析サービス','#analysis'],[],[['Trace Metal / Poly Silicon','Trace Metal / Poly Silicon','#poly-silicon'],['Trace Metal / Silicon Wafer','Trace Metal / Silicon Wafer','#silicon-wafer'],['Trace Metal / Chemical','Trace Metal / Chemical','#chemical-analysis'],['SDS & CoA request','SDS・CoA請求','#form',1]]],
  [['MSDS','MSDS','#msds'],[],[['Download MSDS','MSDSダウンロード','#msds']]],
  [['Contact us','お問い合わせ','#contact'],tabs.map(([en,ja],i)=>[en,ja,'#form',i])],
- SAMPLES?[['Insights','インサイト','#insights'],[['News and regulatory updates','ニュース・規制動向','#insights'],['Sustainability / ESG','サステナビリティ','#esg']]]
-  :[['Sustainability / ESG','ESG','#esg'],[]]
+ ...SAMPLES?[[['Insights','インサイト','#insights'],[]]]:[]
 ];
 const T=p=>`data-ja="${p[1]}"`;
 const links=l=>l.map(p=>`<li><a href="${p[2]}"${p[3]!=null?` data-tab="${p[3]}"`:''} ${T(p)}>${p[0]}</a>`);
@@ -770,19 +710,6 @@ $('#ways').innerHTML=[
 ].map(([d,h,p])=>`<div class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg><h3 ${T(h)}>${h[0]}</h3>${p.map(([a,b])=>`<p><b ${T(a)}>${a[0]}</b><span ${T(b)}>${b[0]}</span></p>`).join('')}</div>`).join('');
 
 $('#stats').innerHTML=[['2023',['Founded','設立']],['55',['Products in range','取扱品目数']],['3',['Countries supplied: Korea, Japan, USA','供給国数（韓国・日本・米国）']],[['10 days','10日'],['International delivery lead time','国際物流リードタイム']]].map(([b,s])=>`<div>${Array.isArray(b)?`<b ${T(b)}>${b[0]}</b>`:`<b>${b}</b>`}<span ${T(s)}>${s[0]}</span></div>`).join('');
-
-const steps=[['box',['Receipt & inspection','入荷・検品'],['Seal, label and CoA checked on arrival','封印・ラベル・CoAを確認']],['temp',['Controlled storage','温度管理保管'],['Ambient, 2–8 °C and −20 °C zones, 24/7 logged','常温・2–8℃・−20℃を24時間記録']],['warn',['Segregated hazmat','危険物分別保管'],['Flammables, corrosives and toxics kept apart','引火性・腐食性・毒劇物を区分']],['doc',['Lot & CoA match','ロット・CoA照合'],['Every shipment traceable to its batch','全出荷をロットまで追跡']],['pack',['UN-certified packing','UN規格梱包'],['Clean-room packing for EL grades','ELグレードはクリーン梱包']],['ship',['DG transport','危険物輸送'],['ADR · IMDG · IATA DGR','ADR・IMDG・IATA DGR準拠']],['check',['Customs & delivery','通関・納品'],['Door-to-dock with documents','書類一式とともに納品']]];
-$('#steps').innerHTML=steps.map(([k,h,p])=>`<div class="st"><div class="dot">${svg(k,'#2cc4c4')}</div><h3 ${T(h)}>${h[0]}</h3><p ${T(p)}>${p[0]}</p></div>`).join('');
-if(SAMPLES)$('#kpis').innerHTML=[['3,500 m²',['Temperature-controlled storage','温度管理倉庫']],['24/7',['Temperature and humidity monitoring','温湿度モニタリング']],['0',['Reportable transport incidents in 2025','2025年の輸送事故件数']]].map(([b,s])=>`<div><b>${b}</b><span ${T(s)}>${s[0]}</span></div>`).join('');
-
-const comp=[
- [['European Union','欧州連合'],['EU','EU'],[['REACH registration','REACH登録','Only Representative arrangement','唯一の代理人（OR）体制'],['CLP labelling','CLPラベリング','Labels and SDS in local languages','現地語ラベル・SDS'],['RoHS & PFAS','RoHS・PFAS対応','Tracking the proposed PFAS restriction','PFAS規制案への対応']]],
- [['Japan','日本'],['JP','JP'],[['CSCL (化審法)','化審法','New-substance notification support','新規化学物質の届出支援'],['ISHA (安衛法)','安衛法','SDS and labelling in Japanese','日本語SDS・ラベル'],['Poisonous & Fire Service Acts','毒劇法・消防法','Compliant storage and handling','法令に沿った保管・取扱い']]],
- [['Global','グローバル'],['Global','共通'],[['GHS-aligned SDS','GHS準拠SDS','16-section format, multilingual','16項目・多言語'],['Export control','輸出管理','Dual-use screening per shipment','出荷ごとの該非判定'],['Conflict minerals','紛争鉱物','CMRT available on request','CMRTを提供']]]
-];
-$('#comp').innerHTML=comp.map(([r,f,l])=>`<div class="cc"><span class="flag" ${T(f)}>${f[0]}</span><h3 ${T(r)}>${r[0]}</h3><ul>${l.map(x=>`<li><span data-ja="${x[1]}">${x[0]}</span><small data-ja="${x[3]}">${x[2]}</small></li>`).join('')}</ul><a class="btn sec" href="#form" data-tab="1" data-ja="SDS・CoAを請求">Request SDS / CoA</a></div>`).join('');
-
-if(SAMPLES)$('#bars').innerHTML=[[['Returnable containers in use','リターナブル容器の使用率'],62],[['Shipments consolidated by route','輸送ルート集約率'],78],[['Renewable power at warehouse','倉庫の再エネ電力比率'],45],[['Suppliers with ESG assessment','ESG評価済みサプライヤー'],84]].map(([n,v])=>`<div class="bar"><label><b style="font-weight:500" ${T(n)}>${n[0]}</b><span>${v}%</span></label><div><i style="width:${v}%"></i></div></div>`).join('');
 
 $('#inds').innerHTML=[['lab',['Universities & institutes','大学・研究機関'],['Reagents and standards for research','研究用試薬・標準物質']],['chip',['Semiconductor fabs','半導体工場'],['EL-grade wet chemicals and precursors','ELグレード薬液・プリカーサー']],['screen',['Display & electronics','ディスプレイ・電子部品'],['Solvents and etchants at scale','溶剤・エッチング液の量産供給']],['dna',['Life sciences','ライフサイエンス'],['Biochemicals for R&D','研究開発用生化学品']]].map(([k,h,p])=>`<div class="ind">${svg(k)}<h3 ${T(h)}>${h[0]}</h3><p ${T(p)}>${p[0]}</p></div>`).join('');
 
@@ -808,38 +735,18 @@ const KO={
 'Contact us':'문의하기','Menu':'메뉴',
 'About':'회사소개','Company overview':'회사 개요','CEO message':'CEO 인사말','Global network':'글로벌 네트워크','Company profile':'회사 상세 정보','About JNC':'제이앤씨 소개',
 'Products':'제품','Analysis service':'서비스 분석','SDS & CoA request':'SDS·CoA 요청',
-'Download MSDS':'MSDS 다운로드','Export control':'수출 통제',
+'Download MSDS':'MSDS 다운로드',
 'Partnership':'파트너십',
-'Insights':'인사이트','News and regulatory updates':'뉴스·규제 동향','Sustainability / ESG':'지속가능경영 / ESG',
+'Insights':'인사이트',
 "Korea's comprehensive chemical distribution specialist":'한국 대표 종합화학유통 전문기업',
 "Korea's comprehensive chemical distribution specialist.":'한국 대표 종합화학유통 전문기업',
 'High-purity chemicals, delivered with precision.':'고순도 화학제품을, 정밀하고 안전하게.',
 'JNC supplies research reagents and semiconductor-grade chemicals to laboratories, universities and fabs in Korea, Japan and the United States, handling quality, compliance and international logistics end to end.':'JNC(제이앤씨)는 연구용 시약과 반도체용 특수화학제품을 한국·일본·미국의 연구기관, 대학, 반도체 기업에 공급합니다. 품질 관리부터 규제 대응, 국제 물류까지 한 번에 책임집니다.',
 'Talk to a specialist':'전문가와 상담하기','Explore products':'제품 보기',
 'Founded':'설립','Products in range':'취급 품목 수','Countries supplied: Korea, Japan, USA':'공급 국가 (한국·일본·미국)','10 days':'10일','International delivery lead time':'국제물류 리드타임',
-'Figures other than those above (warehouse, ESG) and the news are sample content.':'위 수치 외의 창고·ESG 수치와 뉴스는 샘플입니다.','Certifications will be listed once obtained.':'인증은 취득 후 게시할 예정입니다.',
+'The news is sample content.':'뉴스는 샘플입니다.','Certifications will be listed once obtained.':'인증은 취득 후 게시할 예정입니다.',
 
-'Safe from receipt to your loading dock':'입고부터 납품까지, 빈틈없는 안전 관리',
-'Temperature control, segregated hazardous storage and certified dangerous-goods transport, with every lot traceable.':'온도 관리, 위험물 분리 보관, 국제 기준에 맞춘 위험물 운송. 모든 로트를 추적할 수 있습니다.',
-'Receipt & inspection':'입고·검수','Seal, label and CoA checked on arrival':'입고 시 봉인·라벨·CoA 확인',
-'Controlled storage':'온도 관리 보관','Ambient, 2–8 °C and −20 °C zones, 24/7 logged':'상온·2–8 °C·−20 °C 구역, 24시간 기록',
-'Segregated hazmat':'위험물 분리 보관','Flammables, corrosives and toxics kept apart':'인화성·부식성·유독물 구분 보관',
-'Lot & CoA match':'로트·CoA 대조','Every shipment traceable to its batch':'모든 출하를 로트 단위로 추적',
-'UN-certified packing':'UN 규격 포장','Clean-room packing for EL grades':'EL 등급은 클린룸 포장',
-'DG transport':'위험물 운송','ADR · IMDG · IATA DGR':'ADR · IMDG · IATA DGR 준수',
-'Customs & delivery':'통관·납품','Door-to-dock with documents':'서류 일체와 함께 현장 납품',
-'Temperature-controlled storage':'온도 관리 창고','Temperature and humidity monitoring':'온습도 모니터링','Reportable transport incidents in 2025':'2025년 운송 사고 건수',
-'Compliance built in, not bolted on':'규제 대응을 기본으로',
-'SDS, CoA and labelling aligned with EU and Japanese chemical regulations, available on request.':'EU·일본 화학물질 규제에 맞춘 SDS, CoA, 라벨링을 요청 즉시 제공합니다.',
-'European Union':'유럽연합','Japan':'일본','JP':'일본','Global':'글로벌',
-'REACH registration':'REACH 등록','Only Representative arrangement':'유일대리인(OR) 체계','CLP labelling':'CLP 라벨링','Labels and SDS in local languages':'현지어 라벨·SDS','RoHS & PFAS':'RoHS·PFAS 대응','Tracking the proposed PFAS restriction':'PFAS 규제안 대응',
-'CSCL (化審法)':'화심법 (CSCL)','New-substance notification support':'신규화학물질 신고 지원','ISHA (安衛法)':'노동안전위생법 (ISHA)','SDS and labelling in Japanese':'일본어 SDS·라벨','Poisonous & Fire Service Acts':'독극물법·소방법','Compliant storage and handling':'법령에 맞춘 보관·취급',
-'GHS-aligned SDS':'GHS 기준 SDS','16-section format, multilingual':'16개 항목, 다국어','Dual-use screening per shipment':'출하별 전략물자 판정','Conflict minerals':'분쟁광물','CMRT available on request':'요청 시 CMRT 제공',
 'Request SDS / CoA':'SDS·CoA 요청',
-'Towards a lower-impact supply chain':'환경 부담을 줄이는 공급망',
-'Container take-back, optimised routing and early action on PFAS restrictions, reported every year.':'용기 회수·재사용, 운송 경로 최적화, PFAS 규제 선제 대응을 매년 보고합니다.',
-'Request ESG report':'ESG 보고서 요청',
-'Returnable containers in use':'회수 용기 사용률','Shipments consolidated by route':'경로별 통합 운송 비율','Renewable power at warehouse':'창고 재생에너지 비율','Suppliers with ESG assessment':'ESG 평가 완료 공급사',
 'Universities & institutes':'대학·연구기관','Reagents and standards for research':'연구용 시약·표준물질','Semiconductor fabs':'반도체 팹','EL-grade wet chemicals and precursors':'EL 등급 약액·전구체','Display & electronics':'디스플레이·전자부품','Solvents and etchants at scale':'용제·식각액 대량 공급','Life sciences':'생명과학','Biochemicals for R&D':'연구개발용 생화학 시약',
 'Insights and regulatory updates':'인사이트·규제 동향',
 'What the EU PFAS restriction means for semiconductor chemicals':'EU PFAS 규제가 반도체 화학제품에 미치는 영향','A short guide to timelines and substitutes.':'일정과 대체 물질 핵심 정리',
@@ -969,7 +876,7 @@ const PAN=[
  ${limit([['Acid','0.1','0.1','0.1','1.0','1.0','1.0','0.1','0.1','0.1','0.1','0.1','0.1','0.1'],['Solvent',...Array(13).fill('100')]])}`
 ];
 $('#an-panels').innerHTML=PAN.map((h,i)=>`<h3 class="ah"><button type="button" id="ah-${i}" aria-controls="ap-${i}">${AN[i]}${down}</button></h3><div class="apanel" id="ap-${i}"><div class="in"><h3 class="pt">${AN[i]}</h3>${h}<div class="row far">${X('a',askAn,`class="btn pri" href="#form" data-item="Analysis Service: ${AN[i]}"`)}</div></div></div>`).join('');
-$('#an-docs').innerHTML=`<div>${X('h2',['Need an SDS or CoA?','SDS・CoAが必要ですか？','SDS·CoA가 필요하신가요?'])+X('p',['Send us the product name or CAS number and we will send the safety data sheet (SDS) or certificate of analysis (CoA).','製品名またはCAS番号をお知らせください。安全データシート（SDS）や分析証明書（CoA）をお送りします。','제품명이나 CAS 번호를 남겨 주시면 물질안전보건자료(SDS)와 시험성적서(CoA)를 보내드립니다.'],'class="lead"')}</div><div class="da">${X('a',askDoc,'class="btn pri" href="#form" data-tab="1"')+X('a',['See EU and Japan compliance','EU・日本の規制対応を見る','EU·일본 규제 대응 보기'],'href="#quality"')}</div>`;
+$('#an-docs').innerHTML=`<div>${X('h2',['Need an SDS or CoA?','SDS・CoAが必要ですか？','SDS·CoA가 필요하신가요?'])+X('p',['Send us the product name or CAS number and we will send the safety data sheet (SDS) or certificate of analysis (CoA).','製品名またはCAS番号をお知らせください。安全データシート（SDS）や分析証明書（CoA）をお送りします。','제품명이나 CAS 번호를 남겨 주시면 물질안전보건자료(SDS)와 시험성적서(CoA)를 보내드립니다.'],'class="lead"')}</div><div class="da">${X('a',askDoc,'class="btn pri" href="#form" data-tab="1"')+X('a',['Download MSDS','MSDSダウンロード','MSDS 다운로드'],'href="#msds"')}</div>`;
 
 // ---- home page: the two products and the three analysis services ----
 $('#lines').innerHTML=[
@@ -1056,7 +963,7 @@ function startMap(){
  f.src=`https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&hl=${lang}&z=16&output=embed`;
  $('#nmap').replaceChildren(f);
 }
-// ---- MSDS page: every text is [English, Japanese, Korean] ----
+// ---- MSDS page and MSDS section of the home page: every text is [English, Japanese, Korean] ----
 // a file is [exact name in the files folder of the site, title, detail, size]; the name is shown in a bubble over the title
 const MSDS=[
  ['260820 제이케이씨 MSDS Nitric acid(MS10-HNO3, ICP100-HNO3, EP100-HNO3) Rev.15 (1).pdf',['Nitric acid','硝酸','질산'],'HNO₃ · MS10 / ICP100 / EP100','325 KB'],
@@ -1072,14 +979,14 @@ const LAWS=[
  ['고시 제19조.pdf',['Notice, Article 19','告示 第19条','고시 제19조'],['Ministry of Employment and Labor','雇用労働部','고용노동부'],'51 KB']];
 const save='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>';
 const files=l=>`<ul class="dls">${l.map(([f,t,d,size])=>`<li><a href="files/${encodeURIComponent(f)}" download="${f}">${svg('doc')}<span class="nm">${X('b',t)}${X('small',d)}<span class="tip">${f}</span></span><span class="mono">${size}</span>${save}</a></li>`).join('')}</ul>`;
-$('#ms-head').innerHTML=X('h1',['Material Safety Data Sheets (MSDS)','安全データシート（MSDS）','물질안전보건자료(MSDS)'],'id="ms-h" tabindex="-1"')
+const msHead=(tag,at)=>X(tag,['Material Safety Data Sheets (MSDS)','安全データシート（MSDS）','물질안전보건자료(MSDS)'],at)
  +X('p',['Material Safety Data Sheets (MSDS) for the high-purity reagents we handle. Please download the documents you need from the attachments below.','当社が取り扱う高純度試薬の安全データシート（MSDS）をご案内します。必要な資料は、下記の添付ファイルをダウンロードしてご利用ください。','당사에서 취급하는 고순도 시약에 대한 물질안전보건자료(MSDS)를 안내해 드립니다. 필요하신 자료는 하단의 첨부파일을 다운로드하여 이용해 주시기 바랍니다.'],'class="lead"');
-$('#ms-body').innerHTML=`<div class="basis"><p>`
+const msBody=tag=>`<div class="basis"><p>`
  // one sentence in three parts, because a translated element holds text only
  +X('span',['Under the applicable Korean laws and notices, our reagent products are classified as ','当社の試薬製品は、韓国の関連法令および告示により','자사 시약 제품은 관련 법령 및 고시에 따라 '])
  +X('b',['‘chemical substances or chemical products for research and development’','「研究・開発用化学物質または化学製品」','‘연구·개발용 화학물질 또는 화학제품’'])
  +X('span',[' and are therefore exempt from MSDS submission and registration. (Please note that no separate registration number is assigned.)','に該当するため、MSDSの提出および登録の対象から除外されます。（別途の登録番号は付与されませんので、ご了承ください。）','에 해당하므로, MSDS 제출 및 등록 대상에서 제외됩니다. (별도의 등록번호가 부여되지 않는 점 참고 부탁드립니다.)'])
- +'</p>'+X('h2',['Legal basis','関連根拠','관련 근거'])+'<ol>'
+ +'</p>'+X(tag,['Legal basis','関連根拠','관련 근거'],'class="bh"')+'<ol>'
  +X('li',['Enforcement Decree of the Occupational Safety and Health Act, Article 86 (Exemptions from preparing and submitting MSDS)','産業安全保健法施行令 第86条（物質安全保健資料の作成および提出の除外対象）','산업안전보건법 시행령 제86조 (물질안전보건자료의 작성 및 제출 제외대상)'])
  +X('li',['Standards for Classification and Labeling of Chemical Substances and MSDS (Notice of the Ministry of Employment and Labor), Article 19 (Chemical substances or chemical products for research and development)','化学物質の分類・表示および物質安全保健資料に関する基準（雇用労働部告示）第19条（研究および開発用化学物質または化学製品）','화학물질의 분류·표시 및 물질안전보건자료에 관한 기준(고용노동부고시) 제19조 (연구 및 개발용 화학물질 또는 화학제품)'])
  +'</ol></div>'
@@ -1089,6 +996,8 @@ $('#ms-body').innerHTML=`<div class="basis"><p>`
  +files(MSDS)
  +X('h3',['Legal basis documents','関連根拠資料','관련 근거 자료'],'class="th"')+files(LAWS)
  +`<div class="row far">${X('a',askDoc,'class="btn sec" href="#form" data-tab="1"')}</div>`;
+$('#ms-head').innerHTML=msHead('h1','id="ms-h" tabindex="-1"');$('#ms-body').innerHTML=msBody('h2');
+$('#ms-home').innerHTML=msHead('h2')+msBody('h3');
 
 let lang='en';
 const L=(en,ja,ko)=>lang=='ja'?ja:lang=='ko'?ko:en;
